@@ -90,7 +90,7 @@ BLOCOS = [
      "No conhecível, o DCAP percorre o caminho em trechos curtos; no conhecido, o PDCA percorre o caminho inteiro com segurança."),
     ("03", "As raízes", "factory", "4E6E8E", "Da linha reta ao círculo", [
         ("Shewhart, 1939", "Especificar, produzir e inspecionar deixam de ser uma linha reta e passam a ser um círculo."),
-        ("Deming e o Japão", "A roda de Deming (1950) vira PDCA com os executivos japoneses (1951); em 1993, Deming propõe o PDSA."),
+        ("Deming e o Japão", "A roda de Deming (1950) é reescrita como PDCA pelos executivos japoneses (1951); em 1993, Deming propõe o PDSA."),
         ("Toyota", "Kaizen, andon e kanban levam o ciclo ao chão de fábrica: melhoria contínua, transparência e fluxo puxado.")],
      "Royce, em 1970, já recomendava ciclos: a cascata pura é uma leitura simplificada do artigo dele."),
     ("04", "O artigo de 1986", "users-round", "7A4E6D", "Do revezamento ao rúgbi", [
@@ -102,7 +102,7 @@ BLOCOS = [
         ("1986 e 1993", "O artigo de Takeuchi e Nonaka; o primeiro Scrum, com Jeff Sutherland, na Easel Corporation."),
         ("1995 e 2001", "Schwaber e Sutherland apresentam o Scrum na OOPSLA; 17 pessoas assinam o Manifesto Ágil em Snowbird."),
         ("2010 e 2020", "A primeira versão do Scrum Guide; a versão atual, mais curta e menos prescritiva, base das provas PSM e PSPO.")],
-     "A herança: a meta desafiadora vira o Product Goal; a equipe auto-organizada, o Scrum Team; o multiaprendizado, a Sprint Review e a Sprint Retrospective."),
+     "A herança: a meta desafiadora corresponde ao Product Goal; a equipe auto-organizada, o Scrum Team; o multiaprendizado, a Sprint Review e a Sprint Retrospective."),
 ]
 
 TIPOS = D["TIPOS"]
