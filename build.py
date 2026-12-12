@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Gera o workbook digital da turma Scrum Master e Product Owner 2026 (pasta docs/).
+
+As respostas ficam apenas no navegador de cada participante; o site não envia nada a servidor.
+SLIDES diz, para cada encontro, o PDF dos slides publicado depois da aula (None antes dela).
+"""
+import json, html, pathlib
+
+RAIZ = pathlib.Path(__file__).parent
+DOCS = RAIZ / "docs"
+D = json.load(open(RAIZ / "dados.json", encoding="utf-8"))
+SLIDES = {1: None, 2: None, 3: None, 4: None}
+PULSO = "https://ginoterentimjr.github.io/pulso/r/?i="
+
+ENCONTROS = [
+    (1, "2026-12-15T19:00:00-03:00", "15/12", "A origem do ágil", "Dos tipos de problema ao nascimento do Scrum", "capa.jpg", "B04A1C", "e1.html"),
+    (2, "2026-12-16T19:00:00-03:00", "16/12", "O framework Cynefin", "19h às 22h", "painel_b4.jpg", "7A4E6D", "e2.html"),
+    (3, "2026-12-17T19:00:00-03:00", "17/12", "Encontro 3", "19h às 22h", "painel_b3.jpg", "4E6E8E", "e3.html"),
+    (4, "2026-12-18T19:00:00-03:00", "18/12", "Encontro 4", "19h às 22h", "painel_b5.jpg", "5E7D52", "e4.html"),
+]
+
+e = html.escape
+ic = lambda n: f'<span class="i" style="--i:url(ic/{n}.svg)"></span>'
+disc = lambda n, c: f'<span class="disc" style="background:#{c}">{ic(n)}</span>'
+
+
+def pagina(titulo, corpo, pagina_id, ativo):
+    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("e1", "Encontro 1", "e1.html")))
+    return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(titulo)}</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
+<body data-pagina="{pagina_id}">
+<header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><nav>{nav}</nav></header>
+{corpo}
+<footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
+<script src="app.js"></script></body></html>'''
+
+
+def mapa(atual=None):
+    ps = ""
+    for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS:
+        cls = "parada aqui" if atual == n else "parada"
+        abre = "" if n == 1 else f' data-abre="{iso}"'
+        st = "Você está aqui" if atual == n else ("Aberto" if n == 1 else "")
+        ps += f'''<a class="{cls}" href="{href}"{abre} style="--c:#{cor}"><span class="ft" style="background-image:url(img/{foto})"></span>
+<span class="n">ENCONTRO {n} · {dt}</span><b>{e(nome)}</b><span>{e(sub)}</span><span class="st">{st}</span></a>'''
+    return f'<div class="mapa"><div class="rota"></div><div class="paradas">{ps}</div></div>'
+
+
+# ---------- index ----------
+idx = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div class="in"><span class="tarja">WORKBOOK DIGITAL</span>
+<h1>Scrum Master e <em>Product Owner 2026</em></h1>
+<p>Quatro encontros, de 15 a 18 de dezembro, das 19h às 22h. Aqui ficam o caminho do curso, as atividades de cada noite e o espaço para registrar as suas respostas.</p></div></section>
+<main>
+<div class="sob" style="color:#B04A1C">O caminho do curso</div><h2>Quatro encontros, <em>um percurso</em></h2>
+<p>Cada encontro abre na data da aula. O Encontro 1 já está disponível.</p>
+{mapa()}
+<div class="sob" style="color:#4A3F37">Como usar</div><h2>Quatro passos <em>simples</em></h2>
+<div class="grid g4">
+<div class="k">{disc("map","B04A1C")}<h3>Abra o encontro</h3><p>Clique na parada da noite, no mapa acima.</p></div>
+<div class="k">{disc("pencil","B5781E")}<h3>Registre</h3><p>Escreva em <b>O Seu Registro</b>. Cada campo se salva sozinho.</p></div>
+<div class="k">{disc("lock","2F6B6F")}<h3>Sem cadastro</h3><p>As respostas ficam apenas neste navegador, sem login e sem envio a servidor.</p></div>
+<div class="k">{disc("printer","5E7D52")}<h3>Guarde</h3><p>Ao fim de cada encontro, use <b>Imprimir ou salvar em PDF</b>.</p></div>
+</div></main>'''
+(DOCS / "index.html").write_text(pagina("Scrum Master e Product Owner 2026 · Workbook", idx, "mapa", "mapa"), encoding="utf-8")
+
+
+# ---------- encontro 1 ----------
+def passos(lst):
+    return '<ol class="passos">' + "".join(f"<li>{x}</li>" for x in lst) + "</ol>"
+
+
+def ficha(com, mat, ent, tempo):
+    return f'<div class="ficha"><div><b>COM QUEM</b>{com}</div><div><b>MATERIAL</b>{mat}</div><div><b>ENTREGA</b>{ent}</div><div><b>TEMPO</b><span style="color:#E5662C;font-weight:700">{tempo}</span></div></div>'
+
+
+def campo(k, rot, dica, linhas=3):
+    return f'<div><label class="c" for="{k}">{rot}</label><textarea id="{k}" data-campo="e1.{k}" rows="{linhas}" placeholder="{e(dica)}"></textarea></div>'
+
+
+BLOCOS = [
+    ("01", "Tipos de problema", "mountain-snow", "2F6B6F", "Três tipos de problema, três abordagens", [
+        ("Conhecido · passado", "“Alguém já fez isso, e funcionou?” Abordagem preditiva. Exemplo: a 12ª agência no padrão das onze anteriores."),
+        ("Conhecível · presente", "“Sei o que resolver, mas preciso descobrir como?” Abordagem ágil. Exemplo: crédito por assinatura para um público novo."),
+        ("Incognoscível · futuro", "“Eu nem consigo formular o problema?” Sinais fracos e foresight. Exemplo: agentes de IA comprando pelo cliente.")],
+     "Um mesmo projeto tem partes de tipos diferentes, como as células de uma colmeia: cada parte pede a sua abordagem."),
+    ("02", "PDCA e DCAP", "refresh-cw", "B5781E", "Dois ciclos, duas formas de pensar", [
+        ("PDCA", "O plano orienta a execução. Herdeiro do racionalismo de Descartes (1637): primeiro o raciocínio, depois a ação."),
+        ("DCAP", "A execução orienta o plano. Herdeiro do empirismo de Locke: o conhecimento nasce da experiência."),
+        ("Errar cedo custa pouco", "Quanto mais tarde se descobre o erro, mais caro corrigi-lo. Ciclos curtos antecipam a descoberta.")],
+     "No conhecível, o DCAP percorre o caminho em trechos curtos; no conhecido, o PDCA percorre o caminho inteiro com segurança."),
+    ("03", "As raízes", "factory", "4E6E8E", "Da linha reta ao círculo", [
+        ("Shewhart, 1939", "Especificar, produzir e inspecionar deixam de ser uma linha reta e passam a ser um círculo."),
+        ("Deming e o Japão", "A roda de Deming (1950) vira PDCA com os executivos japoneses (1951); em 1993, Deming propõe o PDSA."),
+        ("Toyota", "Kaizen, andon e kanban levam o ciclo ao chão de fábrica: melhoria contínua, transparência e fluxo puxado.")],
+     "Royce, em 1970, já recomendava ciclos: a cascata pura é uma leitura simplificada do artigo dele."),
+    ("04", "O artigo de 1986", "users-round", "7A4E6D", "Do revezamento ao rúgbi", [
+        ("Tipo A · revezamento", "Fases em sequência, cada área passa o bastão à seguinte (NASA)."),
+        ("Tipo B · sobreposição", "As fases se sobrepõem nas bordas (Fuji-Xerox)."),
+        ("Tipo C · rúgbi", "A equipe avança junta, do começo ao fim (Honda e Canon).")],
+     "Seis características: instabilidade embutida, equipes auto-organizadas, fases sobrepostas, multiaprendizado, controle sutil e transferência do aprendizado (Takeuchi e Nonaka, Harvard Business Review, 1986)."),
+    ("05", "O nascimento do Scrum", "milestone", "5E7D52", "Do artigo ao framework", [
+        ("1986 e 1993", "O artigo de Takeuchi e Nonaka; o primeiro Scrum, com Jeff Sutherland, na Easel Corporation."),
+        ("1995 e 2001", "Schwaber e Sutherland apresentam o Scrum na OOPSLA; 17 pessoas assinam o Manifesto Ágil em Snowbird."),
+        ("2010 e 2020", "A primeira versão do Scrum Guide; a versão atual, mais curta e menos prescritiva, base das provas PSM e PSPO.")],
+     "A herança: a meta desafiadora vira o Product Goal; a equipe auto-organizada, o Scrum Team; o multiaprendizado, a Sprint Review e a Sprint Retrospective."),
+]
+
+TIPOS = D["TIPOS"]
+
+
+def blocos_html():
+    out = ""
+    for num, nome, icn, cor, tit, cards, nota in BLOCOS:
+        cs = "".join(f'<div class="k conc" style="--c:#{cor}"><b>{e(a)}</b><p style="margin:6px 0 0">{e(b)}</p></div>' for a, b in cards)
+        out += f'''<div class="sob" style="color:#{cor}">{num} · {e(nome.upper())}</div>
+<div style="display:flex;gap:14px;align-items:center">{disc(icn, cor)}<h2 style="margin:0">{e(tit)}</h2></div>
+<div class="grid g3" style="margin-top:14px">{cs}</div><p style="color:#5A5045">{e(nota)}</p>'''
+    return out
+
+
+def casos_html():
+    it = ""
+    for i, (_, _, _, txt, certo, rot, pts) in enumerate(D["CASOS"], 1):
+        ops = "".join(f'<label><input type="radio" name="caso{i}" value="{j}" data-campo="e1.caso{i}">{j + 1} · {e(t[1])}</label>' for j, t in enumerate(TIPOS))
+        it += f'''<div class="caso" data-certo="{certo}" data-rot="{e(rot)}" data-expl="{e(" ".join(pts))}"><p><b>Caso {i}.</b> {e(txt)}</p><div class="opcoes">{ops}</div><p class="res" style="margin-top:8px"></p></div>'''
+    return it
+
+
+def mitos_html():
+    it = ""
+    for i, m in enumerate(D["MF"], 1):
+        frase, resp, pts, fonte = m[2], m[3], [x[1] for x in m[4]], m[5]
+        val = "M" if resp == "MITO" else "F"
+        ops = f'<label><input type="radio" name="mf{i}" value="M" data-campo="e1.mf{i}">Mito</label><label><input type="radio" name="mf{i}" value="F" data-campo="e1.mf{i}">Fato</label>'
+        it += f'<div class="caso" data-certo="{val}" data-rot="{resp.capitalize()}" data-expl="{e(" ".join(pts) + " " + fonte)}"><p><b>Afirmação {i}.</b> {e(frase)}</p><div class="opcoes">{ops}</div><p class="res" style="margin-top:8px"></p></div>'
+    return it
+
+
+slides_card = (f'<a class="mat" href="materiais/{SLIDES[1]}" download>{disc("download", "B04A1C")}<div><small>SLIDES DO ENCONTRO 1 · PDF</small><b>Baixar os slides</b><br><span class="salvo">O arquivo completo do encontro, para consulta e estudo</span></div></a>'
+               if SLIDES[1] else
+               f'<div class="mat tr">{disc("presentation", "A2988C")}<div><small>SLIDES DO ENCONTRO 1 · PDF</small><b>Disponíveis ao fim do encontro</b><br><span class="salvo">O arquivo entra aqui depois das 22h de 15/12</span></div></div>')
+
+e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div class="in"><span class="tarja">ENCONTRO 1 · 15/12 · 19H ÀS 22H</span>
+<h1>A origem <em>do ágil</em></h1><p>Dos tipos de problema ao nascimento do Scrum: Shewhart, Deming, a Toyota, o artigo de 1986 e o framework que é a base das provas PSM e PSPO.</p></div></section>
+<main>
+<div class="sob" style="color:#B04A1C">Materiais do encontro</div>
+<div class="grid g2">{slides_card}
+<div class="k" style="display:flex;gap:16px;align-items:center">{disc("chart-column", "E5662C")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">PULSO · DUAS PERGUNTAS À COMUNIDADE</small><br>
+<a href="{PULSO}uw35r3" target="_blank" rel="noopener"><b>Retrato da comunidade</b></a> · <a href="{PULSO}9tgrem" target="_blank" rel="noopener"><b>O plano diante da realidade</b></a></div></div></div>
+
+<div class="sob" style="color:#4A3F37">Objetivos</div><h2>Ao término deste encontro, <em>você será capaz de:</em></h2>
+<div class="k obj"><ol>
+<li><b>Classificar</b> um problema como conhecido, conhecível ou incognoscível.</li>
+<li><b>Comparar</b> os ciclos PDCA e DCAP e escolher o adequado a cada tipo de problema.</li>
+<li><b>Relacionar</b> Shewhart, Deming, a Toyota e o artigo de 1986 ao nascimento do Scrum.</li></ol></div>
+
+<div class="sob" style="color:#4A3F37">Onde estamos no caminho</div>{mapa(1)}
+
+<div class="barra"><button class="btn" id="exportar">{ic("download")} Exportar as minhas respostas</button><button class="btn l" id="imprimir">{ic("printer")} Imprimir ou salvar em PDF</button><span class="salvo"></span></div>
+
+<div class="sob" style="color:#B04A1C">Parte 1 · Aula gravada · 19h às 20h30</div><h2>Os conceitos <em>da noite</em></h2>
+{blocos_html()}
+
+<div class="sob" style="color:#B04A1C">Parte 2 · Ao vivo · 20h45 às 22h</div><h2>A prática, <em>com a comunidade</em></h2>
+
+<div class="ativ"><div class="cab">{disc("circle-help", "B04A1C")}<h3 style="margin:0">Que Problema É Este</h3><span class="relog">17 min</span></div>
+<p>Cinco casos, em cachoeira no chat. Para cada um: que tipo de problema é este?</p>
+{passos(["<b>Ouça o caso e pense:</b> que tipo de problema é este?", "<b>Digite o número no chat, sem apertar Enter</b>, e segure a resposta até o sinal.", "<b>No sinal “já”, todos apertam Enter juntos.</b> No YouTube, digite assim que ouvir o sinal: o chat tem atraso.", "<b>Confira a resposta</b> no slide seguinte e, se quiser, marque aqui."])}
+{ficha("Todos, no chat", "Chat do Zoom ou do YouTube", "Um número por caso", "17 min")}
+<div class="reg" id="g-casos"><h4>O SEU REGISTRO</h4>{casos_html()}<div class="barra"><button class="btn" data-conferir="g-casos">{ic("check")} Conferir as respostas</button></div></div></div>
+
+<div class="ativ"><div class="cab">{disc("pencil", "B5781E")}<h3 style="margin:0">O Seu Projeto em Ciclos</h3><span class="relog">20 min</span></div>
+<p>Pense no seu projeto principal: que partes dele já são conhecidas, e que partes só se descobrem fazendo?</p>
+<div class="exemplo"><b>Exemplo, apenas ilustrativo · Seguradora Orvalen, empresa fictícia</b>
+<div class="grid g2" style="gap:6px 22px;margin-top:8px"><div><b>O Meu Projeto:</b> novo canal digital para o segurado comunicar sinistros.</div><div><b>Revezamento ou Rúgbi:</b> revezamento; o jurídico só analisa depois que a tecnologia termina.</div>
+<div><b>Partes Conhecidas:</b> integração com o sistema de apólices; hospedagem na nuvem padrão.</div><div><b>Partes Conhecíveis:</b> que documentos o segurado consegue enviar pelo celular; que mensagens reduzem o abandono.</div></div>
+<div style="margin-top:8px"><b>O Próximo Ciclo</b><br>D · Fazer: envio de fotos liberado para 100 segurados de automóvel<br>C · Checar: tempo até o sinistro completo e taxa de abandono<br>A · Agir: ajustar as instruções da tela<br>P · Planejar: ampliar para 1.000 segurados</div></div>
+<p><b>O que o próximo ciclo precisa ter:</b> cabe em uma ou duas semanas; testa uma hipótese só; tem algo observável e mensurável; fica numa parte conhecível.</p>
+{passos(["<i>4 min</i> · Escrevam em <b>O Meu Projeto</b> o seu projeto principal, em uma frase. Sigiloso? Use um nome genérico. Sem projeto agora? Use um que conheça de perto.", "<i>5 min</i> · Separem em <b>Partes Conhecidas</b> e <b>Partes Conhecíveis</b>. Conhecida: já foi feita antes. Conhecível: só se descobre fazendo.", "<i>3 min</i> · Marquem em <b>Revezamento ou Rúgbi</b> como o trabalho anda hoje. Revezamento: passa de área em área. Rúgbi: todos avançam juntos.", "<i>5 min</i> · Desenhem em <b>O Próximo Ciclo</b> um DCAP para uma parte conhecível. Fazer, checar, agir e planejar, com os critérios acima.", "<i>3 min</i> · Compartilhem no chat uma linha: a parte conhecível e o próximo teste. Mostrem só o que quiserem mostrar."])}
+{ficha("Individualmente", "Este workbook", "<b>O Próximo Ciclo</b> preenchido e uma linha no chat", "20 min")}
+<div class="reg"><h4>O SEU REGISTRO</h4>
+{campo("projeto", "O Meu Projeto", "Em uma frase: o projeto e o resultado esperado", 2)}
+<div class="grid g2">{campo("conhecidas", "Partes Conhecidas", "Já foram feitas antes e funcionaram")}{campo("conheciveis", "Partes Conhecíveis", "Só se descobrem fazendo")}</div>
+<label class="c">Revezamento ou Rúgbi</label><div class="opcoes"><label><input type="radio" name="rr" value="Revezamento" data-campo="e1.rr">Revezamento</label><label><input type="radio" name="rr" value="Sobreposição" data-campo="e1.rr">Sobreposição nas bordas</label><label><input type="radio" name="rr" value="Rúgbi" data-campo="e1.rr">Rúgbi</label></div>
+{campo("rr_porque", "Por que", "Como o trabalho anda hoje entre as áreas", 2)}
+<label class="c">O Próximo Ciclo</label>
+<div class="grid g2">{campo("d", "D · Fazer", "O que será feito, com quem e em que escala", 2)}{campo("c", "C · Checar", "O que será observado e medido", 2)}{campo("a", "A · Agir", "O que ajustar com o que se aprendeu", 2)}{campo("p", "P · Planejar", "O próximo passo, a partir do resultado", 2)}</div></div>
+<details><summary>Os pontos que não podem faltar</summary><p>O ciclo fica numa parte conhecível, porque o conhecido não precisa de experimento e o incognoscível ainda não tem um problema formulado. O fazer é pequeno o bastante para caber em uma ou duas semanas; o checar tem um número ou um comportamento observável; o planejar nasce do que o checar mostrou.</p></details></div>
+
+<div class="ativ"><div class="cab">{disc("lightbulb", "4E6E8E")}<h3 style="margin:0">Mito ou Fato</h3><span class="relog">8 min</span></div>
+<p>Quatro afirmações sobre a origem do ágil. Digite M ou F no chat e envie no sinal; depois, registre e confira aqui.</p>
+<div class="reg" id="g-mitos"><h4>O SEU REGISTRO</h4>{mitos_html()}<div class="barra"><button class="btn" data-conferir="g-mitos">{ic("check")} Conferir as respostas</button></div></div></div>
+
+<div class="ativ"><div class="cab">{disc("calendar", "5E7D52")}<h3 style="margin:0">Até o Próximo Encontro</h3></div>
+<p>Amanhã, 16/12, das 19h às 22h: <b>o framework Cynefin</b>. Até lá, observe o seu trabalho com as lentes desta noite.</p>
+<div class="reg"><h4>O SEU REGISTRO</h4>
+{campo("decisao", "Uma Decisão para Amanhã", "Em que decisão de amanhã vou separar o conhecido do conhecível?", 2)}
+{campo("pergunta", "A Minha Pergunta para o Encontro 2", "Uma dúvida que ficou desta noite", 2)}</div></div>
+<div class="barra"><button class="btn" onclick="document.getElementById('exportar').click()">{ic("download")} Exportar as minhas respostas</button><button class="btn l" onclick="window.print()">{ic("printer")} Imprimir ou salvar em PDF</button></div>
+</main>'''
+(DOCS / "e1.html").write_text(pagina("Encontro 1 · A origem do ágil · Scrum Master e Product Owner 2026", e1, "encontro1", "e1"), encoding="utf-8")
+
+for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS[1:]:
+    c = f'''<section class="capa" style="background-image:url(img/{foto})"><div class="in"><span class="tarja">ENCONTRO {n} · {dt} · 19H ÀS 22H</span>
+<h1>{e(nome)}</h1><p>Esta página abre em {dt}, no início do encontro.</p></div></section><main>{mapa(n)}</main>'''
+    (DOCS / href).write_text(pagina(f"Encontro {n} · Scrum Master e Product Owner 2026", c, f"encontro{n}", ""), encoding="utf-8")
+print("ok")

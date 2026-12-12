@@ -1,0 +1,177 @@
+{
+ "TIPOS": [
+  [
+   "1",
+   "Conhecido",
+   "2F6B6F"
+  ],
+  [
+   "2",
+   "Conhecível",
+   "B5781E"
+  ],
+  [
+   "3",
+   "Incognoscível",
+   "4A3F37"
+  ],
+  [
+   "4",
+   "Mistura dos três",
+   "7A4E6D"
+  ]
+ ],
+ "CASOS": [
+  [
+   "caso1",
+   "resp1",
+   "store",
+   "Uma rede de farmácias vai abrir a 41ª loja, no mesmo padrão arquitetônico e com o mesmo processo de inauguração das 40 anteriores.",
+   0,
+   "Conhecido · preditivo",
+   [
+    "Alguém já fez isso 40 vezes, e funcionou.",
+    "Projeto, orçamento e cronograma testados.",
+    "Experimentos aqui só tornariam mais lento e caro o que já se sabe fazer."
+   ]
+  ],
+  [
+   "caso2",
+   "resp2",
+   "gauge",
+   "Um banco quer reduzir de 9 dias para 1 dia a análise de crédito de pequenas empresas, e ninguém sabe ainda que mudança produz esse resultado.",
+   1,
+   "Conhecível · ágil",
+   [
+    "O problema é claro e medível: de 9 dias para 1.",
+    "A solução ainda não existe: emerge de hipóteses testadas.",
+    "Ciclos DCAP curtos, como no exemplo dos 200 clientes."
+   ]
+  ],
+  [
+   "caso3",
+   "resp3",
+   "telescope",
+   "Uma seguradora quer entender que riscos novos vão surgir quando carros autônomos forem maioria nas cidades brasileiras.",
+   2,
+   "Incognoscível · foresight",
+   [
+    "Ninguém consegue formular hoje o problema com precisão.",
+    "Nem plano detalhado nem sprint resolvem.",
+    "Sinais fracos (leis, testes em outros países) e cenários."
+   ]
+  ],
+  [
+   "caso4",
+   "resp4",
+   "layers",
+   "Uma empresa vai migrar o sistema contábil para a versão nova do mesmo fornecedor, com um roteiro já aplicado em centenas de clientes.",
+   0,
+   "Conhecido · preditivo",
+   [
+    "Pode ser complicado e exigir especialistas.",
+    "Mas a solução existe e já foi aplicada centenas de vezes.",
+    "Complicado não quer dizer conhecível: amanhã, no framework Cynefin."
+   ]
+  ],
+  [
+   "caso5",
+   "resp5",
+   "waypoints",
+   "Um banco lança um programa de transformação digital: nuvem já implantada em centenas de clientes, um aplicativo que faça o cliente abrir conta sem desistir e o papel das agências daqui a dez anos.",
+   3,
+   "Mistura dos três · colmeia",
+   [
+    "Nuvem: conhecido, preditivo.",
+    "Abertura de conta no aplicativo: conhecível, ágil.",
+    "Futuro das agências: incognoscível, cenários."
+   ]
+  ]
+ ],
+ "MF": [
+  [
+   "mf1",
+   "rmf1",
+   "O ciclo PDCA foi criado por Deming.",
+   "MITO",
+   [
+    [
+     "users",
+     "Deming apresentou em 1950 uma roda: projetar, produzir, vender e pesquisar."
+    ],
+    [
+     "refresh-cw",
+     "Executivos japoneses a reescreveram como PDCA em 1951."
+    ],
+    [
+     "book-open",
+     "Deming preferia PDSA, com estudar no lugar de checar."
+    ]
+   ],
+   "Fontes: Moen e Norman (2010); Deming, The New Economics (1993)."
+  ],
+  [
+   "mf2",
+   "rmf2",
+   "No Sistema Toyota de Produção, qualquer operador pode parar a linha quando percebe um problema.",
+   "FATO",
+   [
+    [
+     "octagon-alert",
+     "É o andon: uma corda ou um botão ao alcance de cada operador."
+    ],
+    [
+     "eye",
+     "O problema fica visível na hora em que aparece."
+    ],
+    [
+     "check",
+     "No Scrum, esse espírito é a transparência."
+    ]
+   ],
+   "Fonte: Ohno, Toyota Production System (1988)."
+  ],
+  [
+   "mf3",
+   "rmf3",
+   "A palavra scrum, tirada do rúgbi, já aparece no artigo de Takeuchi e Nonaka, de 1986.",
+   "FATO",
+   [
+    [
+     "scroll-text",
+     "O artigo tem uma seção chamada Moving the Scrum Downfield."
+    ],
+    [
+     "users-round",
+     "A imagem: o time que avança junto, passando a bola."
+    ],
+    [
+     "milestone",
+     "Sutherland e Schwaber levam o nome ao framework nos anos 1990."
+    ]
+   ],
+   "Fonte: Takeuchi e Nonaka, HBR (1986)."
+  ],
+  [
+   "mf4",
+   "rmf4",
+   "No DCAP, como a execução orienta o plano, o planejamento deixa de existir.",
+   "MITO",
+   [
+    [
+     "calendar",
+     "Toda Sprint começa com a Sprint Planning."
+    ],
+    [
+     "refresh-cw",
+     "O plano nasce do que a execução ensinou."
+    ],
+    [
+     "target",
+     "O que muda é o momento em que o plano nasce."
+    ]
+   ],
+   "Fonte: Sutherland e Schwaber, The Scrum Guide (2020)."
+  ]
+ ]
+}
