@@ -128,7 +128,7 @@ def casos_html():
 
 def mitos_html():
     it = ""
-    for i, m in enumerate(D["MF"], 1):
+    for i, m in enumerate(D["MF"][:2], 1):
         frase, resp, pts, fonte = m[2], m[3], [x[1] for x in m[4]], m[5]
         val = "M" if resp == "MITO" else "F"
         ops = f'<label><input type="radio" name="mf{i}" value="M" data-campo="e1.mf{i}">Mito</label><label><input type="radio" name="mf{i}" value="F" data-campo="e1.mf{i}">Fato</label>'
@@ -169,24 +169,24 @@ e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div c
 {ficha("Todos, no chat", "Chat do Zoom ou do YouTube", "Um número por caso", "17 min")}
 <div class="reg" id="g-casos"><h4>O SEU REGISTRO</h4>{casos_html()}<div class="barra"><button class="btn" data-conferir="g-casos">{ic("check")} Conferir as respostas</button></div></div></div>
 
-<div class="ativ"><div class="cab">{disc("utensils", "B5781E")}<h3 style="margin:0">Os Irmãos McDonald</h3><span class="relog">10 min</span></div>
+<div class="ativ"><div class="cab">{disc("utensils", "B5781E")}<h3 style="margin:0">Os Irmãos McDonald</h3><span class="relog">5 min</span></div>
 <p>Lembre a cena do filme <i>Fome de Poder</i>: a quadra de tênis, a cozinha desenhada a giz no chão e a equipe simulando os pedidos.</p>
-{passos(["<i>4 min</i> · Escreva em <b>O Problema dos Irmãos McDonald</b> que problema eles queriam resolver. Pense no cliente, no tempo de espera e no que não funcionava no restaurante.", "<i>3 min</i> · Marque em <b>A Abordagem</b> se eles usaram o PDCA ou o DCAP e explique em <b>Por Que</b>.", "<i>3 min</i> · Compartilhe no chat uma linha: PDCA ou DCAP, e o motivo."])}
-{ficha("Individualmente", "Este workbook e a cena do filme", "<b>A Abordagem</b> e o <b>Por Que</b>", "10 min")}
+{passos(["<i>2 min</i> · Escrevam em <b>O Problema dos Irmãos McDonald</b> que problema eles queriam resolver. Pensem no cliente, no tempo de espera e no que não funcionava no restaurante.", "<i>2 min</i> · Marquem em <b>A Abordagem</b> PDCA ou DCAP e expliquem em <b>Por Que</b>. O que, na cena, mostra a abordagem que eles usaram?", "<i>1 min</i> · Compartilhem no chat uma linha: PDCA ou DCAP, e o motivo. Mostrem só o que quiserem mostrar."])}
+{ficha("Individualmente", "Este workbook", "<b>A Abordagem</b> e o <b>Por Que</b>, e uma linha no chat", "5 min")}
 <div class="reg"><h4>O SEU REGISTRO</h4>
 {campo("mc_problema", "O Problema dos Irmãos McDonald", "Que problema eles queriam resolver?", 3)}
 <label class="c">A Abordagem</label><div class="opcoes"><label><input type="radio" name="mc_abordagem" value="PDCA" data-campo="e1.mc_abordagem">PDCA · o plano orienta a execução</label><label><input type="radio" name="mc_abordagem" value="DCAP" data-campo="e1.mc_abordagem">DCAP · a execução orienta o plano</label></div>
 {campo("mc_porque", "Por Que", "O que, na cena, mostra a abordagem que eles usaram", 3)}</div></div>
 
-<div class="ativ"><div class="cab">{disc("pencil", "B5781E")}<h3 style="margin:0">O Seu Projeto em Ciclos</h3><span class="relog">20 min</span></div>
+<div class="ativ"><div class="cab">{disc("pencil", "B5781E")}<h3 style="margin:0">O Seu Projeto em Ciclos</h3><span class="relog">15 min</span></div>
 <p>Pense no seu projeto principal: que partes dele já são conhecidas, e que partes só se descobrem fazendo?</p>
 <div class="exemplo"><b>Exemplo, apenas ilustrativo · Seguradora Orvalen, empresa fictícia</b>
 <div class="grid g2" style="gap:6px 22px;margin-top:8px"><div><b>O Meu Projeto:</b> novo canal digital para o segurado comunicar sinistros.</div><div><b>Revezamento ou Rúgbi:</b> revezamento; o jurídico só analisa depois que a tecnologia termina.</div>
 <div><b>Partes Conhecidas:</b> integração com o sistema de apólices; hospedagem na nuvem padrão.</div><div><b>Partes Conhecíveis:</b> que documentos o segurado consegue enviar pelo celular; que mensagens reduzem o abandono.</div></div>
 <div style="margin-top:8px"><b>O Próximo Ciclo</b><br>D · Fazer: envio de fotos liberado para 100 segurados de automóvel<br>C · Checar: tempo até o sinistro completo e taxa de abandono<br>A · Agir: ajustar as instruções da tela<br>P · Planejar: ampliar para 1.000 segurados</div></div>
 <p><b>O que o próximo ciclo precisa ter:</b> cabe em uma ou duas semanas; testa uma hipótese só; tem algo observável e mensurável; fica numa parte conhecível.</p>
-{passos(["<i>4 min</i> · Escrevam em <b>O Meu Projeto</b> o seu projeto principal, em uma frase. Sigiloso? Use um nome genérico. Sem projeto agora? Use um que conheça de perto.", "<i>5 min</i> · Separem em <b>Partes Conhecidas</b> e <b>Partes Conhecíveis</b>. Conhecida: já foi feita antes. Conhecível: só se descobre fazendo.", "<i>3 min</i> · Marquem em <b>Revezamento ou Rúgbi</b> como o trabalho anda hoje. Revezamento: passa de área em área. Rúgbi: todos avançam juntos.", "<i>5 min</i> · Desenhem em <b>O Próximo Ciclo</b> um DCAP para uma parte conhecível. Fazer, checar, agir e planejar, com os critérios acima.", "<i>3 min</i> · Compartilhem no chat uma linha: a parte conhecível e o próximo teste. Mostrem só o que quiserem mostrar."])}
-{ficha("Individualmente", "Este workbook", "<b>O Próximo Ciclo</b> preenchido e uma linha no chat", "20 min")}
+{passos(["<i>3 min</i> · Escrevam em <b>O Meu Projeto</b> o seu projeto principal, em uma frase. Sigiloso? Use um nome genérico. Sem projeto agora? Use um que conheça de perto.", "<i>4 min</i> · Separem em <b>Partes Conhecidas</b> e <b>Partes Conhecíveis</b>. Conhecida: já foi feita antes. Conhecível: só se descobre fazendo.", "<i>2 min</i> · Marquem em <b>Revezamento ou Rúgbi</b> como o trabalho anda hoje. Revezamento: passa de área em área. Rúgbi: todos avançam juntos.", "<i>4 min</i> · Desenhem em <b>O Próximo Ciclo</b> um DCAP para uma parte conhecível. Fazer, checar, agir e planejar, com os critérios acima.", "<i>2 min</i> · Compartilhem no chat uma linha: a parte conhecível e o próximo teste. Mostrem só o que quiserem mostrar."])}
+{ficha("Individualmente", "Este workbook", "<b>O Próximo Ciclo</b> preenchido e uma linha no chat", "15 min")}
 <div class="reg"><h4>O SEU REGISTRO</h4>
 {campo("projeto", "O Meu Projeto", "Em uma frase: o projeto e o resultado esperado", 2)}
 <div class="grid g2">{campo("conhecidas", "Partes Conhecidas", "Já foram feitas antes e funcionaram")}{campo("conheciveis", "Partes Conhecíveis", "Só se descobrem fazendo")}</div>
@@ -196,8 +196,8 @@ e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div c
 <div class="grid g2">{campo("d", "D · Fazer", "O que será feito, com quem e em que escala", 2)}{campo("c", "C · Checar", "O que será observado e medido", 2)}{campo("a", "A · Agir", "O que ajustar com o que se aprendeu", 2)}{campo("p", "P · Planejar", "O próximo passo, a partir do resultado", 2)}</div></div>
 <details><summary>Os pontos que não podem faltar</summary><p>O ciclo fica numa parte conhecível, porque o conhecido não precisa de experimento e o incognoscível ainda não tem um problema formulado. O fazer é pequeno o bastante para caber em uma ou duas semanas; o checar tem um número ou um comportamento observável; o planejar nasce do que o checar mostrou.</p></details></div>
 
-<div class="ativ"><div class="cab">{disc("lightbulb", "4E6E8E")}<h3 style="margin:0">Mito ou Fato</h3><span class="relog">8 min</span></div>
-<p>Quatro afirmações sobre a origem do ágil. Digite M ou F no chat e envie no sinal; depois, registre e confira aqui.</p>
+<div class="ativ"><div class="cab">{disc("lightbulb", "4E6E8E")}<h3 style="margin:0">Mito ou Fato</h3><span class="relog">4 min</span></div>
+<p>Duas afirmações sobre a origem do ágil. Digite M ou F no chat e envie no sinal; depois, registre e confira aqui.</p>
 <div class="reg" id="g-mitos"><h4>O SEU REGISTRO</h4>{mitos_html()}<div class="barra"><button class="btn" data-conferir="g-mitos">{ic("check")} Conferir as respostas</button></div></div></div>
 
 <div class="ativ"><div class="cab">{disc("calendar", "5E7D52")}<h3 style="margin:0">Até o Próximo Encontro</h3></div>
