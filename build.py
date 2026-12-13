@@ -169,6 +169,15 @@ e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div c
 {ficha("Todos, no chat", "Chat do Zoom ou do YouTube", "Um número por caso", "17 min")}
 <div class="reg" id="g-casos"><h4>O SEU REGISTRO</h4>{casos_html()}<div class="barra"><button class="btn" data-conferir="g-casos">{ic("check")} Conferir as respostas</button></div></div></div>
 
+<div class="ativ"><div class="cab">{disc("utensils", "B5781E")}<h3 style="margin:0">Os Irmãos McDonald</h3><span class="relog">10 min</span></div>
+<p>Lembre a cena do filme <i>Fome de Poder</i>: a quadra de tênis, a cozinha desenhada a giz no chão e a equipe simulando os pedidos.</p>
+{passos(["<i>4 min</i> · Escreva em <b>O Problema dos Irmãos McDonald</b> que problema eles queriam resolver. Pense no cliente, no tempo de espera e no que não funcionava no restaurante.", "<i>3 min</i> · Marque em <b>A Abordagem</b> se eles usaram o PDCA ou o DCAP e explique em <b>Por Que</b>.", "<i>3 min</i> · Compartilhe no chat uma linha: PDCA ou DCAP, e o motivo."])}
+{ficha("Individualmente", "Este workbook e a cena do filme", "<b>A Abordagem</b> e o <b>Por Que</b>", "10 min")}
+<div class="reg"><h4>O SEU REGISTRO</h4>
+{campo("mc_problema", "O Problema dos Irmãos McDonald", "Que problema eles queriam resolver?", 3)}
+<label class="c">A Abordagem</label><div class="opcoes"><label><input type="radio" name="mc_abordagem" value="PDCA" data-campo="e1.mc_abordagem">PDCA · o plano orienta a execução</label><label><input type="radio" name="mc_abordagem" value="DCAP" data-campo="e1.mc_abordagem">DCAP · a execução orienta o plano</label></div>
+{campo("mc_porque", "Por Que", "O que, na cena, mostra a abordagem que eles usaram", 3)}</div></div>
+
 <div class="ativ"><div class="cab">{disc("pencil", "B5781E")}<h3 style="margin:0">O Seu Projeto em Ciclos</h3><span class="relog">20 min</span></div>
 <p>Pense no seu projeto principal: que partes dele já são conhecidas, e que partes só se descobrem fazendo?</p>
 <div class="exemplo"><b>Exemplo, apenas ilustrativo · Seguradora Orvalen, empresa fictícia</b>
