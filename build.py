@@ -161,6 +161,26 @@ e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div c
 <div class="sob" style="color:#B04A1C">Parte 1 · Aula gravada · 19h às 20h30</div><h2>Os conceitos <em>da noite</em></h2>
 {blocos_html()}
 
+<div class="sob" style="color:#4E6E8E">Para ler com calma</div><h2>As raízes <em>do PDCA</em></h2>
+<p>Shewhart, Deming e a Toyota explicam de onde vem o ciclo que o Scrum herdou. Este conteúdo não entrou na aula ao vivo e fica aqui para a sua leitura.</p>
+<div class="grid g3">
+<div class="k">{disc("refresh-cw", "4E6E8E")}<h3>Shewhart, 1939: da linha reta ao círculo</h3>
+<p>Walter Shewhart, físico e estatístico da Western Electric e dos Laboratórios Bell, é considerado o pai do controle estatístico de processo. Em 1924, um memorando de uma página trouxe o gráfico de controle: a qualidade deixou de ser a inspeção do produto pronto e passou a ser cuidada no processo.</p>
+<p>No livro <i>Statistical Method from the Viewpoint of Quality Control</i> (1939), editado por W. Edwards Deming, especificar, produzir e inspecionar deixam de formar uma linha reta e passam a formar um círculo: a inspeção alimenta a próxima especificação.</p>
+<p><small>Fonte: Shewhart, <i>Statistical Method from the Viewpoint of Quality Control</i>, 1939.</small></p></div>
+<div class="k">{disc("rotate-ccw", "B04A1C")}<h3>Da roda de Deming ao PDSA</h3>
+<p><b>1950:</b> Deming ministra no Japão um curso de oito dias para a JUSE e apresenta uma roda: projetar, produzir, vender e pesquisar. Em 1951, a JUSE cria o Prêmio Deming.</p>
+<p><b>1951:</b> executivos japoneses reescrevem a roda como PDCA (planejar, fazer, checar, agir), sem autoria reivindicada, segundo Masaaki Imai.</p>
+<p><b>1986:</b> <i>Out of the Crisis</i> leva a roda ao Ocidente. Deming preferia chamá-la de ciclo de Shewhart.</p>
+<p><b>1993:</b> em <i>The New Economics</i>, Deming propõe o PDSA: estudar no lugar de checar. Checar confere se o resultado saiu como planejado; estudar pergunta o que o resultado ensina.</p>
+<p><small>Fonte: Moen e Norman, “Circling Back”, <i>Quality Progress</i>, 2010; Deming, <i>The New Economics</i>, 1993.</small></p></div>
+<div class="k">{disc("factory", "B5781E")}<h3>O Sistema Toyota de Produção</h3>
+<p>Sem capital nem escala para copiar as fábricas americanas do pós-guerra, a Toyota precisou inventar outra forma de produzir. Taiichi Ohno organizou o sistema e o descreveu em livro publicado no Japão em 1978.</p>
+<p><b>Andon:</b> qualquer operador pode parar a linha ao perceber um problema, que fica visível na hora. <b>Kaizen:</b> melhoria contínua em pequenos passos, feita por quem faz o trabalho. <b>Kanban:</b> o processo seguinte sinaliza o que produzir.</p>
+<p>No Scrum, o andon inspira a transparência, e o kaizen inspira a Sprint Retrospective.</p>
+<p><small>Fonte: Ohno, <i>Toyota Production System: Beyond Large-Scale Production</i>, Productivity Press, 1988.</small></p></div>
+</div>
+
 <div class="sob" style="color:#B04A1C">Parte 2 · Ao vivo · 20h45 às 22h</div><h2>A prática, <em>com a comunidade</em></h2>
 
 <div class="ativ"><div class="cab">{disc("circle-help", "B04A1C")}<h3 style="margin:0">Que Problema É Este</h3><span class="relog">17 min</span></div>
