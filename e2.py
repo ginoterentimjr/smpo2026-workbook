@@ -91,17 +91,18 @@ def requer_reg():
 
 
 e2 = f'''<section class="capa" style="background-image:url(img/e2_capa.jpg)"><div class="in"><span class="tarja">ENCONTRO 2 · 16/12 · 19H ÀS 22H</span>
-<h1>O que cada <em>decisão requer</em></h1><p>Do problema em uma frase à árvore de decisões, e de cada decisão à resposta que a sua natureza pede, com o framework Cynefin.</p></div></section>
+<h1>O que cada <em>decisão requer</em></h1><p>Do problema às decisões com o framework Cynefin; depois, o Scrum: empirismo, responsabilidades e eventos, com o que cai na prova.</p></div></section>
 <main>
 <div class="sob" style="color:#4E6E8E">Materiais do encontro</div>
 <div class="grid g2">{slides2}
-<div class="k" style="display:flex;gap:16px;align-items:center">{disc("award", "5E7D52")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">QUIZ AO VIVO · FIM DA NOITE</small><br><b>link.ginoterentim.com/scrum-quiz</b><br><span class="salvo">O mesmo endereço de ontem abre o quiz de hoje</span></div></div></div>
+<div class="k" style="display:flex;gap:16px;align-items:center">{disc("award", "5E7D52")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">SIMULADO AO VIVO · FIM DA NOITE</small><br><b>link.ginoterentim.com/scrum-quiz</b><br><span class="salvo">O mesmo endereço de ontem abre o simulado de hoje</span></div></div></div>
 
 <div class="sob" style="color:#4A3F37">Objetivos</div><h2>Ao término deste encontro, <em>você será capaz de:</em></h2>
 <div class="k obj"><ol>
-<li><b>Decompor</b> um problema em causas e classificar cada uma como certeza, suposição ou dúvida.</li>
-<li><b>Transformar</b> cada causa numa decisão menor, na árvore de decisões.</li>
-<li><b>Classificar</b> cada decisão no framework Cynefin e definir o que ela requer: a solução, o caminho até a solução ou a hipótese a testar.</li></ol></div>
+<li><b>Decompor</b> um problema em decisões menores, com as causas em certeza, suposição ou dúvida.</li>
+<li><b>Classificar</b> cada decisão no framework Cynefin e definir o que ela requer: a solução, o caminho ou a hipótese.</li>
+<li><b>Explicar</b> o empirismo e as responsabilidades do Product Owner, do Scrum Master e dos Developers.</li>
+<li><b>Descrever</b> os cinco eventos do Scrum: quem participa, duração máxima e objetivo.</li></ol></div>
 
 <div class="sob" style="color:#4A3F37">Onde estamos no caminho</div>{mapa(2)}
 
@@ -110,51 +111,27 @@ e2 = f'''<section class="capa" style="background-image:url(img/e2_capa.jpg)"><di
 <div class="sob" style="color:#4E6E8E">Os conceitos da noite</div><h2>Do problema <em>às respostas</em></h2>
 {blocos2()}
 
-<div class="sob" style="color:#2F6B6F">As atividades da noite</div><h2>O caso <em>da Vantrel</em></h2>
-<p>As três atividades usam o mesmo caso. Se preferir, faça também com um problema seu, ao fim da página.</p>
-{VANTREL}
-
-<div class="ativ"><div class="cab">{disc("search", "2F6B6F")}<h3 style="margin:0">Atividade 1 · O Mapa do Problema</h3><span class="relog">14 min</span></div>
-<div class="exemplo"><b>Exemplo, apenas ilustrativo · Farmácias Quintalva, empresa fictícia</b>
-<p style="margin:6px 0 0"><b>Problema:</b> só 6% das vendas da Quintalva passam pelo aplicativo, contra a meta de 20% para 2027. <b>Contexto:</b> 38 lojas em três cidades; aplicativo no ar desde 2024. <b>Consequências:</b> custo alto de cada pedido no balcão; filas nos horários de pico.</p>
-<p style="margin:6px 0 0"><b>Causas:</b> C · estoque errado, 1 em 5 pedidos cancelado por falta de produto; D · o preço no aplicativo é maior que na loja?; D · a integração com os convênios funciona?; S · clientes acima de 60 anos preferem falar com o farmacêutico; S · entrega em 1 hora mudaria as compras.</p>
-<p style="margin:6px 0 0"><b>Pessoas:</b> clientes, farmacêuticos, equipe de e-commerce e área comercial. <b>Importância:</b> o plano de 2027 depende do canal digital. <b>Realidade × ideal:</b> hoje 6%, ideal 20%, medido mês a mês.</p></div>
-<p><b>O que o seu mapa precisa ter:</b> o problema numa frase só, sem solução; pelo menos quatro causas; cada causa com C, S ou D, e a certeza com a evidência ao lado; pelo menos uma causa de cada letra. Nenhum campo fala de solução.</p>
-{passos(["<i>3 min</i> · Leiam o caso da Vantrel, acima.", "<i>3 min</i> · Escrevam o <b>Contexto do Problema</b> e as <b>Consequências e Efeitos</b>: onde, quando e como aparece; efeitos que alguém observa.", "<i>5 min</i> · Escrevam as <b>Causas Identificadas</b>, pelo menos quatro, cada uma com C, S ou D.", "<i>2 min</i> · Completem <b>Pessoas Impactadas</b>, <b>Importância</b> e <b>Realidade × Ideal</b>.", "<i>1 min</i> · Mandem no chat uma causa com a letra. Exemplo, apenas ilustrativo: “S · quem treina sozinho desiste mais”."])}
-{ficha("Individualmente", "Este workbook", "<b>Mapa do Problema</b> da Vantrel e uma causa no chat", "14 min")}
-<div class="reg"><h4>O SEU REGISTRO</h4>
-{c2("problema", "Problema", "Em uma única frase, sem propor solução", 2)}
-<div class="grid g2">{c2("contexto", "1 · Contexto do Problema", "Onde, quando e como aparece no dia a dia")}{c2("consequencias", "2 · Consequências e Efeitos", "Efeitos concretos e observáveis")}</div>
-<label class="c">3 · Causas Identificadas</label><div class="grid g2">{causas_reg()}</div>
-<div class="grid g2">{c2("pessoas", "4 · Pessoas Impactadas", "Quem sente e quem contribui, pela função")}{c2("importancia", "5 · Importância", "Por que resolver agora")}</div>
-{c2("real", "6 · Realidade × Ideal", "Hoje, o cenário desejado e como medir a diferença", 2)}</div>
-<details><summary>Uma possível resposta (abra depois da atividade)</summary><p><b>Problema:</b> quatro em cada dez novos alunos da Vantrel cancelam o plano antes do terceiro mês. <b>Causas:</b> C · o aplicativo não agenda aulas coletivas, e 30% voltam da porta às 19h; D · o preço do plano mensal está acima dos concorrentes do bairro?; D · o check-in pelo aplicativo falha?; S · quem treina sozinho nas primeiras semanas desiste mais; S · quem não vê resultado no primeiro mês perde a motivação. <b>Realidade × ideal:</b> hoje 40%, ideal 20%, medindo o cancelamento de cada turma mensal de novos alunos.</p></details></div>
-
-<div class="ativ"><div class="cab">{disc("git-fork", "B5781E")}<h3 style="margin:0">Atividade 2 · A Árvore de Decisões</h3><span class="relog">14 min</span></div>
-<div class="exemplo"><b>Exemplo, apenas ilustrativo · Farmácias Quintalva</b>
-<p style="margin:6px 0 0">C · estoque errado → <b>Como sincronizar o estoque do aplicativo com o das lojas?</b><br>D · preço maior? → <b>Manter, igualar ou reduzir o preço no aplicativo?</b><br>D · convênios funcionam? → <b>O que corrigir na integração com os convênios?</b><br>S · clientes acima de 60 anos → <b>Que contato com o farmacêutico oferecer no aplicativo?</b><br>S · entrega em 1 hora → <b>Oferecer entrega em 1 hora, e onde?</b></p></div>
-<p><b>Três regras:</b> a decisão é uma pergunta que alguém consegue responder; age sobre uma causa só; não traz a resposta dentro dela.</p>
-{passos(["<i>2 min</i> · Releiam as causas do seu mapa, com as letras.", "<i>7 min</i> · Escrevam uma <b>Decisão</b> para cada causa, como pergunta.", "<i>3 min</i> · Releiam: alguma decisão já traz a resposta? Reescrevam como pergunta.", "<i>2 min</i> · Mandem no chat a decisão de que mais gostaram."])}
-{ficha("Individualmente", "Este workbook", "<b>Árvore de Decisões</b> da Vantrel e uma decisão no chat", "14 min")}
-<div class="reg"><h4>O SEU REGISTRO</h4><p class="salvo">A Decisão 1 age sobre a Causa 1, e assim por diante.</p>{decisoes_reg()}</div>
-<details><summary>Uma possível resposta (abra depois da atividade)</summary><p>C · <b>Como liberar o agendamento de aulas coletivas no aplicativo?</b> D · <b>Manter, igualar ou reduzir o preço do plano mensal?</b> D · <b>O que corrigir no check-in pelo aplicativo?</b> S · <b>Que acompanhamento oferecer ao novo aluno nas primeiras semanas?</b> S · <b>Como mostrar a evolução ao novo aluno no primeiro mês?</b></p></details></div>
-
 <div class="ativ"><div class="cab">{disc("grid-2x2", "4E6E8E")}<h3 style="margin:0">Cinco Decisões em Cachoeira</h3><span class="relog">5 min</span></div>
 <p>Qual é o domínio de cada decisão? No chat, digite os cinco números na ordem de A a E e envie no sinal “já”. Depois, registre e confira aqui.</p>
 <div class="reg" id="g-cas2"><h4>O SEU REGISTRO</h4>{cachoeira2()}<div class="barra"><button class="btn" data-conferir="g-cas2">{ic("check")} Conferir as respostas</button></div></div></div>
 
-<div class="ativ"><div class="cab">{disc("signpost", "7A4E6D")}<h3 style="margin:0">Atividade 3 · O Que Cada Decisão Requer</h3><span class="relog">16 min</span></div>
-<div class="exemplo"><b>Exemplo, apenas ilustrativo · Farmácias Quintalva</b>
-<p style="margin:6px 0 0"><b>Estoque · Claro · A solução:</b> sincronizar a cada 15 minutos, com a função que o sistema já tem; responsável e data definidos.<br><b>Preço · Complicado · O caminho:</b> análise de preço e margem com a área comercial, em 2 semanas, pela margem mínima.<br><b>Convênios · Complicado · O caminho:</b> especialista em integração avalia as APIs dos 3 maiores convênios.<br><b>Farmacêutico · Complexo · A hipótese:</b> botão “falar com o farmacêutico” em 2 lojas por 2 semanas; funciona se 30% fizerem o pedido.<br><b>Entrega · Complexo · A hipótese:</b> um bairro por 2 semanas; funciona se os pedidos pelo aplicativo dobrarem.</p></div>
-<p><b>O que a sua resposta precisa ter:</b> um domínio por decisão, confirmado pela pergunta-guia; para o Claro, o quê, quem e até quando; para o Complicado, quem analisa, com que dados, até quando e com que critério; para o Complexo, as quatro frases, com o número decidido antes; e qual decisão vem primeiro, e por quê.</p>
-{passos(["<i>3 min</i> · Marquem o <b>Domínio</b> de cada decisão, com as cinco perguntas-guia.", "<i>4 min</i> · Escrevam <b>A Solução</b> das claras e <b>O Caminho</b> das complicadas.", "<i>6 min</i> · Escrevam o <b>Cartão do Experimento</b> de uma decisão complexa.", "<i>2 min</i> · Escrevam em <b>Por Onde Começar</b> qual decisão vem primeiro, e por quê.", "<i>1 min</i> · Mandem no chat o sinal do seu experimento."])}
-{ficha("Individualmente", "Este workbook", "Domínio e resposta de cada decisão, e o sinal no chat", "16 min")}
-<div class="reg"><h4>O SEU REGISTRO</h4><div class="grid g2">{requer_reg()}</div>
-<label class="c">Cartão do Experimento</label>
-<div class="grid g2">{c2("hipotese", "Hipótese", "Acreditamos que…", 2)}{c2("experimento", "Experimento", "Para verificar, vamos… (escopo pequeno, prazo curto)", 2)}{c2("medida", "Medida", "E vamos medir…", 2)}{c2("sinal", "Sinal", "Funciona se… (o número, decidido antes)", 2)}</div>
-{c2("comecar", "Por Onde Começar", "Qual decisão vem primeiro, e por quê", 2)}</div>
-<details><summary>Uma possível resposta (abra depois da atividade)</summary><p><b>Agendamento · Claro:</b> ativar o módulo que o fornecedor do aplicativo já oferece, nas 12 unidades, até 15/01; responsável, o gerente de produto. <b>Preço · Complicado:</b> controladoria e área comercial analisam preço, margem e concorrência com 12 meses de dados; decisão até 31/01. <b>Check-in · Complicado:</b> especialista em integração analisa 30 dias de registros de falha; laudo em 2 semanas. <b>Acompanhamento · Complexo:</b> acreditamos que um treino com professor na primeira semana reduz o cancelamento; testar em 2 unidades com os novos alunos de janeiro; funciona se o cancelamento dessa turma cair de 40% para menos de 30%. <b>Evolução · Complexo:</b> relatório semanal no aplicativo em 1 unidade; funciona se a frequência subir de 2 para 3 treinos por semana. <b>Por onde começar:</b> o agendamento, que é Claro, rápido e age sobre a única certeza do mapa.</p></details></div>
-
+<div class="sob" style="color:#5E7D52">05 · O SCRUM</div>
+<div style="display:flex;gap:14px;align-items:center">{disc("users-round", "5E7D52")}<h2 style="margin:0">Empirismo, responsabilidades e eventos</h2></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="k conc" style="--c:#5E7D52"><b>Empirismo e pensamento enxuto</b><p style="margin:6px 0 0">Três pilares: transparência, inspeção e adaptação. Cinco valores: compromisso, foco, abertura, respeito e coragem.</p></div>
+<div class="k conc" style="--c:#5E7D52"><b>O Scrum Team</b><p style="margin:6px 0 0">Um Product Owner, um Scrum Master e Developers; normalmente 10 pessoas ou menos; sem subtimes nem hierarquias; multifuncional e autogerenciado.</p></div>
+<div class="k conc" style="--c:#5E7D52"><b>A prova</b><p style="margin:6px 0 0">PSM I e PSPO I: 80 questões, 60 minutos, 85% para aprovação (Scrum.org).</p></div>
+<div class="k conc" style="--c:#7A4E6D"><b>Product Owner</b><p style="margin:6px 0 0">Maximiza o valor do produto; desenvolve e comunica o Product Goal; cria, comunica e ordena os itens do Product Backlog. Uma pessoa, e não um comitê.</p></div>
+<div class="k conc" style="--c:#4E6E8E"><b>Scrum Master</b><p style="margin:6px 0 0">Estabelece o Scrum como definido no Guia e responde pela eficácia do Scrum Team. Serve ao time, ao Product Owner e à organização.</p></div>
+<div class="k conc" style="--c:#5E7D52"><b>Developers</b><p style="margin:6px 0 0">Criam o Sprint Backlog, garantem a qualidade pela Definition of Done, adaptam o plano a cada dia e se responsabilizam uns pelos outros.</p></div></div>
+<div class="k" style="margin-top:14px;overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:15px">
+<tr style="text-align:left;color:#8D8377;font-size:12.5px;letter-spacing:.12em"><th style="padding:8px">EVENTO</th><th style="padding:8px">QUEM PARTICIPA</th><th style="padding:8px">DURAÇÃO MÁXIMA</th><th style="padding:8px">OBJETIVO</th></tr>
+<tr style="border-top:1px solid #E2D9CD"><td style="padding:8px"><b>The Sprint</b></td><td style="padding:8px">Scrum Team</td><td style="padding:8px">1 mês ou menos, fixa</td><td style="padding:8px">Contém todos os eventos; gera o Incremento. Não se estende; só o Product Owner cancela.</td></tr>
+<tr style="border-top:1px solid #E2D9CD"><td style="padding:8px"><b>Sprint Planning</b></td><td style="padding:8px">Scrum Team</td><td style="padding:8px">8 h</td><td style="padding:8px">Por quê, o quê e como; resulta no Sprint Backlog, com o Sprint Goal.</td></tr>
+<tr style="border-top:1px solid #E2D9CD"><td style="padding:8px"><b>Daily Scrum</b></td><td style="padding:8px">Developers</td><td style="padding:8px">15 min</td><td style="padding:8px">Inspecionar o progresso rumo ao Sprint Goal e adaptar o Sprint Backlog.</td></tr>
+<tr style="border-top:1px solid #E2D9CD"><td style="padding:8px"><b>Sprint Review</b></td><td style="padding:8px">Scrum Team e stakeholders-chave</td><td style="padding:8px">4 h</td><td style="padding:8px">Inspecionar o resultado e definir as adaptações; não é portão de entrega.</td></tr>
+<tr style="border-top:1px solid #E2D9CD"><td style="padding:8px"><b>Sprint Retrospective</b></td><td style="padding:8px">Scrum Team</td><td style="padding:8px">3 h</td><td style="padding:8px">Planejar formas de aumentar a qualidade e a eficácia; encerra o Sprint.</td></tr></table>
+<p style="color:#5A5045;padding:0 8px">Tempos máximos para um Sprint de um mês. O refinamento do Product Backlog é atividade contínua, e não evento. Artefatos e compromissos: Product Backlog e Product Goal; Sprint Backlog e Sprint Goal; Increment e Definition of Done. Fonte: Schwaber e Sutherland, The Scrum Guide (2020).</p></div>
 <div class="ativ"><div class="cab">{disc("pencil", "5E7D52")}<h3 style="margin:0">Para Fazer com Calma · O Seu Problema</h3></div>
 <p>Repita o caminho com um problema do seu trabalho. Sigiloso? Use um nome genérico e valores aproximados.</p>
 <div class="reg"><h4>O SEU REGISTRO</h4>
