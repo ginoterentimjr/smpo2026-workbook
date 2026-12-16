@@ -9,12 +9,12 @@ import json, html, pathlib
 RAIZ = pathlib.Path(__file__).parent
 DOCS = RAIZ / "docs"
 D = json.load(open(RAIZ / "dados.json", encoding="utf-8"))
-SLIDES = {1: None, 2: None, 3: None, 4: None}
+SLIDES = {1: "SMPO2026_Encontro1_Slides.pdf", 2: None, 3: None, 4: None}
 PULSO = "https://ginoterentimjr.github.io/pulso/r/?i="
 
 ENCONTROS = [
     (1, "2026-12-15T19:00:00-03:00", "15/12", "A origem do ágil", "Dos tipos de problema ao nascimento do Scrum", "capa.jpg", "B04A1C", "e1.html"),
-    (2, "2026-12-16T19:00:00-03:00", "16/12", "O framework Cynefin", "19h às 22h", "painel_b4.jpg", "7A4E6D", "e2.html"),
+    (2, "2026-12-16T19:00:00-03:00", "16/12", "O que cada decisão requer", "Do problema às decisões, com o framework Cynefin", "e2_capa.jpg", "4E6E8E", "e2.html"),
     (3, "2026-12-17T19:00:00-03:00", "17/12", "Encontro 3", "19h às 22h", "painel_b3.jpg", "4E6E8E", "e3.html"),
     (4, "2026-12-18T19:00:00-03:00", "18/12", "Encontro 4", "19h às 22h", "painel_b5.jpg", "5E7D52", "e4.html"),
 ]
@@ -25,7 +25,7 @@ disc = lambda n, c: f'<span class="disc" style="background:#{c}">{ic(n)}</span>'
 
 
 def pagina(titulo, corpo, pagina_id, ativo):
-    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("e1", "Encontro 1", "e1.html")))
+    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("e1", "Encontro 1", "e1.html"), ("e2", "Encontro 2", "e2.html")))
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
 <body data-pagina="{pagina_id}">
@@ -52,7 +52,7 @@ idx = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div 
 <p>Quatro encontros, de 15 a 18 de dezembro, das 19h às 22h. Aqui ficam o caminho do curso, as atividades de cada noite e o espaço para registrar as suas respostas.</p></div></section>
 <main>
 <div class="sob" style="color:#B04A1C">O caminho do curso</div><h2>Quatro encontros, <em>um percurso</em></h2>
-<p>Cada encontro abre na data da aula. O Encontro 1 já está disponível.</p>
+<p>Cada encontro abre na data da aula.</p>
 {mapa()}
 <div class="sob" style="color:#4A3F37">Como usar</div><h2>Quatro passos <em>simples</em></h2>
 <div class="grid g4">
@@ -229,7 +229,9 @@ e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div c
 </main>'''
 (DOCS / "e1.html").write_text(pagina("Encontro 1 · A origem do ágil · Scrum Master e Product Owner 2026", e1, "encontro1", "e1"), encoding="utf-8")
 
-for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS[1:]:
+exec(open(RAIZ / "e2.py", encoding="utf-8").read())
+
+for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS[2:]:
     c = f'''<section class="capa" style="background-image:url(img/{foto})"><div class="in"><span class="tarja">ENCONTRO {n} · {dt} · 19H ÀS 22H</span>
 <h1>{e(nome)}</h1><p>Esta página abre em {dt}, no início do encontro.</p></div></section><main>{mapa(n)}</main>'''
     (DOCS / href).write_text(pagina(f"Encontro {n} · Scrum Master e Product Owner 2026", c, f"encontro{n}", ""), encoding="utf-8")
