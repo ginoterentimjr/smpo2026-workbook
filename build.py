@@ -9,7 +9,7 @@ import json, html, pathlib
 RAIZ = pathlib.Path(__file__).parent
 DOCS = RAIZ / "docs"
 D = json.load(open(RAIZ / "dados.json", encoding="utf-8"))
-SLIDES = {1: "SMPO2026_Encontro1_Slides.pdf", 2: None, 3: None, 4: None}
+SLIDES = {1: "SMPO2026_Encontro1_Slides.pdf", 2: "SMPO2026_Encontro2_Slides.pdf", 3: None, 4: None}
 PULSO = "https://ginoterentimjr.github.io/pulso/r/?i="
 
 ENCONTROS = [

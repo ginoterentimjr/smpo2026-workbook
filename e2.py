@@ -34,7 +34,7 @@ def cachoeira2():
     return it
 
 
-slides2 = (f'<a class="mat" href="materiais/{SLIDES[2]}" download>{disc("download", "4E6E8E")}<div><small>SLIDES DO ENCONTRO 2 · PDF</small><b>Baixar os slides</b><br><span class="salvo">O arquivo completo do encontro, para consulta e estudo</span></div></a>'
+slides2 = (f'<a class="mat" href="materiais/{SLIDES[2]}" download>{disc("download", "4E6E8E")}<div><small>SLIDES DO ENCONTRO 2 · PDF</small><b>Baixar os slides e o relatório</b><br><span class="salvo">Os slides apresentados, o relatório da turma e o gabarito comentado do simulado</span></div></a>'
            if SLIDES[2] else
            f'<div class="mat tr">{disc("presentation", "A2988C")}<div><small>SLIDES DO ENCONTRO 2 · PDF</small><b>Disponíveis ao fim do encontro</b><br><span class="salvo">O arquivo entra aqui depois das 22h de 16/12</span></div></div>')
 
