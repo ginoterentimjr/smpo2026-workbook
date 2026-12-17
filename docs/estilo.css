@@ -70,3 +70,32 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--terra
 .salvo{font-size:13.5px;color:var(--fraco)}
 footer{background:var(--esc);color:#A2988C;font-size:13.5px;padding:26px 24px;text-align:center;margin-top:50px}
 @media print{.top,.barra,footer,.capa:before{display:none}.capa{min-height:0;color:var(--tinta);background:none!important}.capa p{color:var(--corpo)}.ativ{break-inside:avoid}textarea{border:1px solid #999}}
+
+/* última etapa: certificado */
+.paradas{grid-template-columns:repeat(5,1fr)}
+@media(max-width:980px){.paradas{grid-template-columns:repeat(3,1fr)}}@media(max-width:620px){.paradas{grid-template-columns:1fr 1fr}}
+.parada.cert .ft{display:grid;place-items:center;position:relative;background:radial-gradient(circle at 35% 30%,#F3DFA6,#C9A24D 55%,#8F6E25);animation:brilho 3.2s ease-in-out infinite}
+.parada.cert .ft .i{width:62px;height:62px;background:#fff}
+.parada.cert .ft em{position:absolute;right:-4px;bottom:-4px;width:44px;height:44px;border-radius:50%;background:var(--tinta);display:grid;place-items:center;box-shadow:0 0 0 4px #fff}
+.parada.cert .ft em .i{width:22px;height:22px;background:#F3DFA6}
+.parada.cert .st{background:var(--tinta);color:#F3DFA6}
+@keyframes brilho{0%,100%{box-shadow:0 0 0 3px var(--c),0 0 0 0 rgba(201,162,77,.0)}50%{box-shadow:0 0 0 3px var(--c),0 0 26px 8px rgba(201,162,77,.45)}}
+.certif{margin:34px 0;display:grid;grid-template-columns:1.05fr 1fr;gap:34px;align-items:center;background:radial-gradient(ellipse at 85% 20%,rgba(201,162,77,.28),transparent 60%),var(--esc);color:#FBEEE5;border-radius:26px;padding:38px 40px;position:relative;overflow:hidden;box-shadow:0 0 0 2px rgba(201,162,77,.7),0 30px 70px rgba(27,21,18,.35)}
+@media(max-width:860px){.certif{grid-template-columns:1fr;padding:28px 22px}}
+.certif h2{color:#FBEEE5;margin:14px 0 10px}.certif h2 em{color:#E7C972}.certif p{color:#E8DED4}
+.tarja-ouro{display:inline-flex;align-items:center;gap:8px;background:rgba(201,162,77,.16);border:1px solid rgba(201,162,77,.6);color:#E7C972;border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.16em}
+.tarja-ouro .i{width:16px;height:16px;background:#E7C972}
+.req{display:grid;gap:12px;margin:20px 0 24px}.req>div{display:flex;gap:14px;align-items:center}.req b{display:block;font-size:16.5px;color:#FBEEE5}.req span span{font-size:14.5px;color:#CFC5B8}
+.req .disc .i{background:#1B1512}
+.btn-cert{display:inline-flex;align-items:center;gap:10px;font:700 16px Poppins,sans-serif;border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(90deg,#C9A24D,#E7C972);color:#1B1512;opacity:.92;cursor:not-allowed}
+.btn-cert .i{width:18px;height:18px;background:#1B1512}
+.cert-prev{position:relative;display:grid;place-items:center}
+.folha{position:relative;width:100%;max-width:470px;aspect-ratio:1.414;background:#FBF8F2;color:#2A211C;border-radius:10px;padding:26px 30px;transform:rotate(-2.5deg);box-shadow:0 24px 50px rgba(0,0,0,.45);filter:blur(1.6px) saturate(.9);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;overflow:hidden}
+.folha .faixa{position:absolute;inset:10px;border:2px solid #C9A24D;border-radius:6px;pointer-events:none}
+.folha .mk{height:34px}.folha .ct{font-size:12px;font-weight:700;letter-spacing:.24em;color:#B04A1C}
+.folha .cn{font:italic 30px Georgia,serif;color:#2A211C;border-bottom:1px solid #C9A24D;padding:0 18px 4px}
+.folha .cc{font-size:12.5px;line-height:1.5;color:#5A5045;max-width:92%}
+.folha .cass{margin-top:auto;display:flex;flex-direction:column;align-items:center}.folha .cass img{height:46px}.folha .cass span{font-size:11px;font-weight:700;border-top:1px solid #8D8377;padding-top:2px}
+.folha .selo-c{position:absolute;right:26px;bottom:22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3DFA6,#C9A24D 60%,#8F6E25);display:grid;place-items:center}.folha .selo-c .i{width:30px;height:30px;background:#fff}
+.cadeado{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(27,21,18,.86);border:1.5px solid rgba(201,162,77,.8);border-radius:20px;padding:18px 26px;backdrop-filter:blur(2px)}
+.cadeado .i{width:40px;height:40px;background:#E7C972}.cadeado b{font-size:15px;letter-spacing:.18em;color:#E7C972;text-transform:uppercase}

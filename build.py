@@ -43,6 +43,8 @@ def mapa(atual=None):
         st = "Você está aqui" if atual == n else ("Aberto" if n == 1 else "")
         ps += f'''<a class="{cls}" href="{href}"{abre} style="--c:#{cor}"><span class="ft" style="background-image:url(img/{foto})"></span>
 <span class="n">ENCONTRO {n} · {dt}</span><b>{e(nome)}</b><span>{e(sub)}</span><span class="st">{st}</span></a>'''
+    ps += f'''<a class="parada cert" href="index.html#certificado" style="--c:#C9A24D"><span class="ft">{ic("award")}<em>{ic("lock")}</em></span>
+<span class="n">ÚLTIMA ETAPA · 18/12</span><b>Meu certificado</b><span>Emitido aqui, no workbook</span><span class="st">Bloqueado</span></a>'''
     return f'<div class="mapa"><div class="rota"></div><div class="paradas">{ps}</div></div>'
 
 
@@ -54,6 +56,20 @@ idx = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div 
 <div class="sob" style="color:#B04A1C">O caminho do curso</div><h2>Quatro encontros, <em>um percurso</em></h2>
 <p>Cada encontro abre na data da aula.</p>
 {mapa()}
+<section class="certif" id="certificado">
+<div class="cert-txt"><span class="tarja-ouro">{ic("award")} A ÚLTIMA ETAPA DO PERCURSO</span>
+<h2>Meu certificado <em>de participação</em></h2>
+<p>Ao fim dos quatro encontros, o certificado do curso é emitido aqui mesmo, no workbook, com o seu nome e a assinatura de Gino Terentim.</p>
+<div class="req"><div>{disc("calendar","C9A24D")}<span><b>Participe dos quatro encontros</b>15, 16, 17 e 18 de dezembro, das 19h às 22h</span></div>
+<div>{disc("check","C9A24D")}<span><b>Declare a sua participação</b>uma confirmação simples, ao fim do curso</span></div>
+<div>{disc("download","C9A24D")}<span><b>Emita e baixe em PDF</b>12 horas de curso, pronto para guardar e compartilhar</span></div></div>
+<button class="btn-cert" disabled>{ic("lock")} Liberado ao fim do Encontro 4</button></div>
+<div class="cert-prev" aria-hidden="true"><div class="folha"><div class="faixa"></div><img class="mk" src="img/logo-gt-mark.png" alt="">
+<div class="ct">CERTIFICADO DE PARTICIPAÇÃO</div><div class="cn">Seu nome aqui</div>
+<div class="cc">participou do curso <b>Scrum Master e Product Owner 2026</b>, preparatório para as certificações PSM I e PSPO I da Scrum.org, de 15 a 18 de dezembro de 2026, com carga horária de 12 horas.</div>
+<div class="cass"><img src="img/assinatura-gt.png" alt=""><span>Gino Terentim</span></div><div class="selo-c">{ic("award")}</div></div>
+<div class="cadeado">{ic("lock")}<b>Em breve</b></div></div>
+</section>
 <div class="sob" style="color:#4A3F37">Como usar</div><h2>Quatro passos <em>simples</em></h2>
 <div class="grid g4">
 <div class="k">{disc("map","B04A1C")}<h3>Abra o encontro</h3><p>Clique na parada da noite, no mapa acima.</p></div>
