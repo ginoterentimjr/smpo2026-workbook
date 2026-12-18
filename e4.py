@@ -77,7 +77,7 @@ e4 = f'''<section class="capa" style="background-image:url(img/painel_b5.jpg)"><
 <p style="color:#5A5045">Em ambientes complexos, somente o que já aconteceu pode ser usado para a tomada de decisão voltada para o futuro. Burn-down e burn-up são práticas úteis, e o Guia não as exige.</p>
 <h3>Lançamento: quando o valor chega ao cliente</h3>
 <div class="grid g3">{cards([("O Incremento nasce", "Quando um item atende à Definition of Done; pode haver mais de um Incremento no mesmo Sprint.", "5E7D52"), ("Antes do fim do Sprint", "Um Incremento pode ser entregue às partes interessadas antes do fim do Sprint.", "5E7D52"), ("A Sprint Review não é portão", "Nunca deve ser considerada um marco para liberar valor. A decisão de lançar é do Product Owner.", "5E7D52")], "5E7D52")}</div>
-<p style="color:#5A5045">O roadmap não é artefato do Scrum: é uma prática de produto que mostra como o produto deve evoluir rumo ao Product Goal. Para ir além: o roadmap orientado a metas, de Roman Pichler.</p>
+<p style="color:#5A5045">O roadmap é uma prática de produto, fora dos artefatos do Scrum, que mostra como o produto deve evoluir rumo ao Product Goal. Para ir além: o roadmap orientado a metas, de Roman Pichler.</p>
 
 <div class="ativ"><div class="cab">{disc("chart-column", "4E6E8E")}<h3 style="margin:0">Leia o Burn-up e Decida</h3><span class="relog">3 min</span></div>
 <div class="reg" id="g-bu4"><h4>O SEU REGISTRO</h4>{escolha4("bu", BU, BU_OPS)}<div class="barra"><button class="btn" data-conferir="g-bu4">{ic("check")} Conferir a resposta</button></div></div></div>
