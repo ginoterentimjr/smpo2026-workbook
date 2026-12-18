@@ -18,7 +18,7 @@ ENCONTROS = [
     (1, "2026-12-15T19:00:00-03:00", "15/12", "A origem do ágil", "Dos tipos de problema ao nascimento do Scrum", "capa.jpg", "B04A1C", "e1.html"),
     (2, "2026-12-16T19:00:00-03:00", "16/12", "O que cada decisão requer", "Do problema às decisões, com o framework Cynefin", "e2_capa.jpg", "4E6E8E", "e2.html"),
     (3, "2026-12-17T19:00:00-03:00", "17/12", "Os valores e o valor do produto", "Valores do Scrum, Product Owner e IA", "painel_b3.jpg", "4E6E8E", "e3.html"),
-    (4, "2026-12-18T19:00:00-03:00", "18/12", "O valor, a previsão e o Scrum Master", "Product Owner, previsão, Scrum Master e prova", "painel_b5.jpg", "5E7D52", "e4.html"),
+    (4, "2026-12-18T16:30:00-03:00", "18/12", "O valor, a previsão e o Scrum Master", "Product Owner, previsão, Scrum Master e prova", "painel_b5.jpg", "5E7D52", "e4.html"),
 ]
 
 e = html.escape
