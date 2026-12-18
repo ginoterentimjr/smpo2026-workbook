@@ -33,6 +33,8 @@ EV = [("The Sprint", "Scrum Team", "1 mês ou menos", "Contém todos os eventos;
       ("Sprint Retrospective", "Scrum Team", "3 h", "Planejar formas de aumentar a qualidade e a eficácia.", "B04A1C")]
 tab = "".join(f'<tr style="border-top:1px solid #E2D9CD"><td style="padding:8px;border-left:5px solid #{c}"><b style="color:#{c}">{a}</b></td><td style="padding:8px">{b}</td><td style="padding:8px">{d}</td><td style="padding:8px">{o}</td></tr>' for a, b, d, o, c in EV)
 
+exec(open(RAIZ / "e3_revisao.py", encoding="utf-8").read())
+
 e3 = f'''<section class="capa" style="background-image:url(img/painel_b3.jpg)"><div class="in"><span class="tarja">ENCONTRO 3 · 17/12 · 19H ÀS 22H</span>
 <h1>Os valores do Scrum <em>e o valor do produto</em></h1><p>Eventos, artefatos e compromissos; os cinco valores; a Sprint Planning, o DEEP e o INVEST; a IA do Scrum Master e do Product Owner; e o simulado.</p></div></section>
 <main>
@@ -91,6 +93,7 @@ e3 = f'''<section class="capa" style="background-image:url(img/painel_b3.jpg)"><
 <div class="grid g3" style="margin-top:14px">{cards([("Scrum Master", "PSM-AI Essentials (Scrum.org): a IA ajuda a resumir, preparar e facilitar; o pensamento crítico e a autogestão do time continuam humanos.", "4E6E8E"), ("Product Owner", "PSPO-AI Essentials (Scrum.org): a IA apoia cada postura do Product Owner; a decisão sobre o valor continua com ele.", "4E6E8E"), ("Três cuidados", "Dados (nada pessoal ou sigiloso), transparência com os usuários e os custos que passam despercebidos, como revisar e validar as respostas.", "4E6E8E")], "4E6E8E")}</div>
 <div class="exemplo"><b>Um pedido bem feito, apenas ilustrativo:</b> Você é um analista de produto. Estas são as 120 avaliações do aplicativo da Quintalva, sem dados pessoais. Agrupe em até cinco temas, com a frequência de cada um e dois comentários de exemplo. Responda em tabela. Não proponha soluções.</div>
 
+{depois3}
 <div class="ativ"><div class="cab">{disc("calendar", "5E7D52")}<h3 style="margin:0">Até o Próximo Encontro</h3></div>
 <p>Amanhã, 18/12, das 19h às 22h, temos o Encontro 4: o Product Owner e o valor do produto, a IA no trabalho do Scrum Master, burn-down e burn-up, o futuro do papel e a estratégia para a prova.</p>
 <div class="reg"><h4>O SEU REGISTRO</h4>

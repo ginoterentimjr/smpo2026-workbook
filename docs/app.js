@@ -50,6 +50,11 @@
     });
   });
 
+  // revisão espaçada: cada rodada abre na sua data (horário de Brasília)
+  document.querySelectorAll("[data-libera]").forEach(b => {
+    if (new Date() < new Date(b.dataset.libera + "T00:00:00-03:00")) b.classList.add("travado");
+  });
+
   // exportar e imprimir
   const exp = document.getElementById("exportar");
   if (exp) exp.addEventListener("click", () => {

@@ -99,3 +99,6 @@ footer{background:var(--esc);color:#A2988C;font-size:13.5px;padding:26px 24px;te
 .folha .selo-c{position:absolute;right:26px;bottom:22px;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3DFA6,#C9A24D 60%,#8F6E25);display:grid;place-items:center}.folha .selo-c .i{width:30px;height:30px;background:#fff}
 .cadeado{position:absolute;display:flex;flex-direction:column;align-items:center;gap:8px;background:rgba(27,21,18,.86);border:1.5px solid rgba(201,162,77,.8);border-radius:20px;padding:18px 26px;backdrop-filter:blur(2px)}
 .cadeado .i{width:40px;height:40px;background:#E7C972}.cadeado b{font-size:15px;letter-spacing:.18em;color:#E7C972;text-transform:uppercase}
+
+.trava{display:none;color:#5A5045;font-style:italic}.travado .trava{display:block}.travado .caso,.travado .barra{display:none}
+.tempo{color:#B04A1C;font-variant-numeric:tabular-nums}a.tempo{text-decoration:none}a.tempo:hover{text-decoration:underline}
