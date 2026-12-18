@@ -36,8 +36,10 @@ e4 = f'''<section class="capa" style="background-image:url(img/painel_b5.jpg)"><
 <div class="sob" style="color:#5E7D52">Materiais do encontro</div>
 <div class="grid g2">{slides4}
 <div class="k" style="display:flex;gap:16px;align-items:center">{disc("award", "B04A1C")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">SIMULADO AO VIVO · FIM DA NOITE</small><br><b>link.ginoterentim.com/scrum-quiz</b><br><span class="salvo">20 questões: Product Owner e valor, previsão, Scrum Master, Nexus e IA</span></div></div>
-{pulso_card("PULSO · BLOCO 1", "O seu produto, em duas perguntas", "smpo-2026-encontro-4-o-v-fx5h", "Respostas anônimas, ao vivo no telão")}
-{pulso_card("PULSO · BLOCO 4", "Sumindo ou mudando?", "smpo-2026-encontro-4-o-f-2hjq", "Respostas anônimas, ao vivo no telão")}</div>
+{pulso_card("PULSO 1 · BLOCO 1", "Product Owner e valor", "smpo-2026-encontro-4-pul-s37g", "Três perguntas, respostas anônimas")}
+{pulso_card("PULSO 2 · RETOMADA", "Previsão e lançamento", "smpo-2026-encontro-4-pul-qmak", "Três perguntas, respostas anônimas")}
+{pulso_card("PULSO 3 · BLOCO 3", "Scrum Master e times", "smpo-2026-encontro-4-pul-vmx7", "Três perguntas, respostas anônimas")}
+{pulso_card("PULSO 4 · BLOCO 4", "A IA e o Scrum Master", "smpo-2026-encontro-4-pul-f96a", "Três perguntas, respostas anônimas")}</div>
 
 <div class="sob" style="color:#4A3F37">Objetivos</div><h2>Ao término deste encontro, <em>você será capaz de:</em></h2>
 <div class="k obj"><ol>
@@ -91,7 +93,7 @@ e4 = f'''<section class="capa" style="background-image:url(img/painel_b5.jpg)"><
 <div class="grid g3" style="margin-top:14px">{cards([("Ao time", "A IA resume eventos e acordos, mostra padrões nos dados de fluxo e sugere formatos de Retrospective. Humano: ler o clima, facilitar o conflito e devolver o problema ao time.", "4E6E8E"), ("Ao Product Owner", "A IA organiza o feedback de clientes, prepara opções de ordenação e simula cenários de lançamento. A decisão sobre o valor continua do Product Owner.", "4E6E8E"), ("À organização", "A IA aponta que cinco times citaram requisitos pouco claros; o diagnóstico (falta de Product Owner, desalinhamento, dívida técnica) é do Scrum Master.", "4E6E8E")], "4E6E8E")}</div>
 
 <div class="ativ"><div class="cab">{disc("radio", "E5662C")}<h3 style="margin:0">Sumindo ou Mudando?</h3><span class="relog">6 min</span></div>
-<p>Responda no Pulso, pelo celular, e registre aqui a sua situação. Uma linha, com um exemplo real, sem nome de pessoa nem de empresa.</p>
+<p>Registre aqui a sua situação. Uma linha, com um exemplo real, sem nome de pessoa nem de empresa.</p>
 <div class="exemplo"><b>Exemplo, apenas ilustrativo:</b> Mudando: o papel de Scrum Master foi incorporado à coordenação, e a IA passou a resumir as Retrospectives; ninguém mais responde pela melhoria contínua.</div>
 <div class="reg"><h4>O SEU REGISTRO</h4>{c4("sumindo_mudando", "A Minha Situação", "Sumindo ou mudando: ...", 2)}</div></div>
 
