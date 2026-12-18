@@ -250,6 +250,7 @@ e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div c
 exec(open(RAIZ / "e2.py", encoding="utf-8").read())
 exec(open(RAIZ / "e3.py", encoding="utf-8").read())
 exec(open(RAIZ / "e4.py", encoding="utf-8").read())
+exec(open(RAIZ / "ia.py", encoding="utf-8").read())
 
 for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS[4:]:
     c = f'''<section class="capa" style="background-image:url(img/{foto})"><div class="in"><span class="tarja">ENCONTRO {n} · {dt} · 19H ÀS 22H</span>
