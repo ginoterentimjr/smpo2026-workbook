@@ -9,7 +9,7 @@ import json, html, pathlib
 RAIZ = pathlib.Path(__file__).parent
 DOCS = RAIZ / "docs"
 D = json.load(open(RAIZ / "dados.json", encoding="utf-8"))
-SLIDES = {1: "SMPO2026_Encontro1_Slides.pdf", 2: "SMPO2026_Encontro2_Slides.pdf", 3: "SMPO2026_Encontro3_Slides.pdf", 4: None}
+SLIDES = {1: "SMPO2026_Encontro1_Slides.pdf", 2: "SMPO2026_Encontro2_Slides.pdf", 3: "SMPO2026_Encontro3_Slides.pdf", 4: "SMPO2026_Encontro4_Slides.pdf"}
 # Link da gravação de cada encontro (YouTube ou Vimeo). Com o link, os tempos da página viram atalhos para o minuto certo.
 GRAVACAO = {3: None, 4: None}
 PULSO = "https://ginoterentimjr.github.io/pulso/r/?i="
@@ -27,14 +27,14 @@ disc = lambda n, c: f'<span class="disc" style="background:#{c}">{ic(n)}</span>'
 
 
 def pagina(titulo, corpo, pagina_id, ativo):
-    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("e1", "Encontro 1", "e1.html"), ("e2", "Encontro 2", "e2.html")))
+    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("materiais", "Materiais", "materiais.html"), ("simulados", "Simulados", "simulados.html"), ("glossario", "Glossário", "glossario.html"), ("cert", "Certificado", "index.html#certificado")))
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
 <body data-pagina="{pagina_id}">
 <header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><nav>{nav}</nav></header>
 {corpo}
 <footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
-<script src="app.js"></script></body></html>'''
+<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="app.js"></script><script src="cert.js"></script></body></html>'''
 
 
 def mapa(atual=None):
@@ -45,8 +45,8 @@ def mapa(atual=None):
         st = "Você está aqui" if atual == n else ("Aberto" if n == 1 else "")
         ps += f'''<a class="{cls}" href="{href}"{abre} style="--c:#{cor}"><span class="ft" style="background-image:url(img/{foto})"></span>
 <span class="n">ENCONTRO {n} · {dt}</span><b>{e(nome)}</b><span>{e(sub)}</span><span class="st">{st}</span></a>'''
-    ps += f'''<a class="parada cert" href="index.html#certificado" style="--c:#C9A24D"><span class="ft">{ic("award")}<em>{ic("lock")}</em></span>
-<span class="n">ÚLTIMA ETAPA · 18/12</span><b>Meu certificado</b><span>Emitido aqui, no workbook</span><span class="st">Bloqueado</span></a>'''
+    ps += f'''<a class="parada cert" href="index.html#certificado" style="--c:#C9A24D"><span class="ft">{ic("award")}<em>{ic("check")}</em></span>
+<span class="n">ÚLTIMA ETAPA · 18/12</span><b>Meu certificado</b><span>Peça e emita aqui</span><span class="st">Liberado</span></a>'''
     return f'<div class="mapa"><div class="rota"></div><div class="paradas">{ps}</div></div>'
 
 
@@ -61,22 +61,29 @@ idx = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div 
 <section class="certif" id="certificado">
 <div class="cert-txt"><span class="tarja-ouro">{ic("award")} A ÚLTIMA ETAPA DO PERCURSO</span>
 <h2>Meu certificado <em>de participação</em></h2>
-<p>Ao fim dos quatro encontros, o certificado do curso é emitido aqui mesmo, no workbook, com o seu nome e a assinatura de Gino Terentim.</p>
-<div class="req"><div>{disc("calendar","C9A24D")}<span><b>Participe dos quatro encontros</b>15, 16, 17 e 18 de dezembro, das 19h às 22h</span></div>
-<div>{disc("check","C9A24D")}<span><b>Declare a sua participação</b>uma confirmação simples, ao fim do curso</span></div>
-<div>{disc("download","C9A24D")}<span><b>Emita e baixe em PDF</b>12 horas de curso, pronto para guardar e compartilhar</span></div></div>
-<button class="btn-cert" disabled>{ic("lock")} Liberado ao fim do Encontro 4</button></div>
+<p>Peça o seu certificado aqui. A equipe confere a presença registrada na Pionira (mínimo de 80% do curso) e libera a emissão neste mesmo lugar, com o seu nome, a assinatura de Gino Terentim e um código de verificação.</p>
+<form id="certform" class="cform" autocomplete="on">
+<label>Nome completo, como deve aparecer no certificado<input type="text" id="cnome" name="name" required minlength="5" placeholder="Ex.: Maria Fernanda Albuquerque"></label>
+<label>E-mail usado na inscrição (Sympla e Pionira)<input type="email" id="cemail" name="email" required placeholder="seu@email.com"></label>
+<label class="chk"><input type="checkbox" id="cdecl" required><span>Declaro que participei ao vivo do curso, com pelo menos 80% de presença, e estou ciente de que a presença será conferida nos registros da Pionira antes da emissão.</span></label>
+<div class="cbts"><button class="btn-cert" type="submit">{ic("award")} Pedir o meu certificado</button><button class="btn-cl2" type="button" id="cconsulta">Já pedi: consultar</button></div>
+<div class="cmsg" id="cmsg" role="status"></div></form></div>
 <div class="cert-prev" aria-hidden="true"><div class="folha"><div class="faixa"></div><img class="mk" src="img/logo-gt-mark.png" alt="">
-<div class="ct">CERTIFICADO DE PARTICIPAÇÃO</div><div class="cn">Seu nome aqui</div>
+<div class="ct">CERTIFICADO DE PARTICIPAÇÃO</div><div class="cn" id="cprev">Seu nome aqui</div>
 <div class="cc">participou do curso <b>Scrum Master e Product Owner 2026</b>, preparatório para as certificações PSM I e PSPO I da Scrum.org, de 15 a 18 de dezembro de 2026, com carga horária de 12 horas.</div>
-<div class="cass"><img src="img/assinatura-gt.png" alt=""><span>Gino Terentim</span></div><div class="selo-c">{ic("award")}</div></div>
-<div class="cadeado">{ic("lock")}<b>Em breve</b></div></div>
+<div class="cass"><img src="img/assinatura-gt.png" alt=""><span>Gino Terentim</span></div><div class="selo-c">{ic("award")}</div></div></div>
 </section>
+<div class="sob" style="color:#B04A1C">Depois do curso</div><h2>Continue estudando <em>até a prova</em></h2>
+<div class="hub2">
+<a href="materiais.html" style="background-image:url(img/pos_materiais.jpg)">{disc("library","B04A1C")}<small>COMECE AQUI</small><b>Material complementar</b><span>Guias, slides, gravações e plano de estudo</span></a>
+<a href="simulados.html" style="background-image:url(img/pos_simulados.jpg)">{disc("timer","4E6E8E")}<small>PRATIQUE</small><b>Simulados</b><span>PSM I, PSPO I, PSM-AI e PSPO-AI</span></a>
+<a href="exercicios.html" style="background-image:url(img/pos_exercicios.jpg)">{disc("trending-down","5E7D52")}<small>FAÇA AS CONTAS</small><b>Burn-down e burn-up</b><span>Exercícios com gabarito</span></a>
+<a href="glossario.html" style="background-image:url(img/pos_glossario.jpg)">{disc("book-a","7A4E6D")}<small>CONSULTE</small><b>Glossário da prova</b><span>Os termos que mais caem</span></a></div>
 <div class="sob" style="color:#4A3F37">Como usar</div><h2>Quatro passos <em>simples</em></h2>
 <div class="grid g4">
 <div class="k">{disc("map","B04A1C")}<h3>Abra o encontro</h3><p>Clique na parada da noite, no mapa acima.</p></div>
 <div class="k">{disc("pencil","B5781E")}<h3>Registre</h3><p>Escreva em <b>O Seu Registro</b>. Cada campo se salva sozinho.</p></div>
-<div class="k">{disc("lock","2F6B6F")}<h3>Sem cadastro</h3><p>As respostas ficam apenas neste navegador, sem login e sem envio a servidor.</p></div>
+<div class="k">{disc("lock","2F6B6F")}<h3>Sem cadastro</h3><p>As respostas ficam apenas neste navegador. Só o pedido de certificado envia o seu nome e e-mail.</p></div>
 <div class="k">{disc("printer","5E7D52")}<h3>Guarde</h3><p>Ao fim de cada encontro, use <b>Imprimir ou salvar em PDF</b>.</p></div>
 </div></main>'''
 (DOCS / "index.html").write_text(pagina("Scrum Master e Product Owner 2026 · Workbook", idx, "mapa", "mapa"), encoding="utf-8")
@@ -251,6 +258,9 @@ exec(open(RAIZ / "e2.py", encoding="utf-8").read())
 exec(open(RAIZ / "e3.py", encoding="utf-8").read())
 exec(open(RAIZ / "e4.py", encoding="utf-8").read())
 exec(open(RAIZ / "ia.py", encoding="utf-8").read())
+exec(open(RAIZ / "pos.py", encoding="utf-8").read())
+exec(open(RAIZ / "sim_pagina.py", encoding="utf-8").read())
+exec(open(RAIZ / "cert_pagina.py", encoding="utf-8").read())
 
 for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS[4:]:
     c = f'''<section class="capa" style="background-image:url(img/{foto})"><div class="in"><span class="tarja">ENCONTRO {n} · {dt} · 19H ÀS 22H</span>

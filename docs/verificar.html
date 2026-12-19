@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificação de certificado · Scrum Master e Product Owner 2026</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
+<body data-pagina="verificar">
+<header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><nav><a href="index.html">Meu mapa</a><a href="materiais.html">Materiais</a><a href="simulados.html">Simulados</a><a href="glossario.html">Glossário</a><a href="index.html#certificado">Certificado</a></nav></header>
+<section class="capa" style="background-image:url(img/capa.jpg)"><div class="in"><span class="tarja">VERIFICAÇÃO DE CERTIFICADO</span>
+<h1>Confira a autenticidade <em>de um certificado</em></h1><p>Digite o código de verificação impresso no certificado, no formato XXXX-XXXX.</p></div></section>
+<main><div class="k" style="max-width:640px;margin:10px auto">
+<form id="vf" style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="vc" placeholder="Ex.: ABCD-1234" maxlength="9" style="flex:1;min-width:200px;text-transform:uppercase;letter-spacing:.12em;font-weight:700">
+<button class="btn l" type="submit"><span class="i" style="--i:url(ic/badge-check.svg)"></span> Verificar</button></form><div id="vr" style="margin-top:14px"></div></div></main>
+<script>
+(function(){const API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec",f=document.getElementById("vf"),c=document.getElementById("vc"),r=document.getElementById("vr");
+const esc=s=>String(s||"").replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]));
+async function ver(){const cod=c.value.trim().toUpperCase();if(!cod)return;r.innerHTML='<p class="salvo">Verificando...</p>';
+let j=null;try{j=await (await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({acao:"cert_verificar",codigo:cod})})).json()}catch(x){}
+if(j&&j.ok)r.innerHTML=`<div class="exemplo" style="border-left:6px solid #5E7D52"><b style="color:#5E7D52">Certificado válido.</b><br><b>${esc(j.nome)}</b> participou do curso <b>${esc(j.curso)}</b>, ${esc(j.periodo)}, com ${j.horas} horas. Emitido em ${esc(j.emitido)}.</div>`;
+else r.innerHTML='<div class="exemplo" style="border-left:6px solid #B04A1C"><b style="color:#B04A1C">Código não encontrado.</b> Confira se o código foi digitado como está no certificado.</div>'}
+f.addEventListener("submit",ev=>{ev.preventDefault();ver()});const q=new URLSearchParams(location.search).get("c");if(q){c.value=q;ver()}})();
+</script>
+<footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
+<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="app.js"></script><script src="cert.js"></script></body></html>

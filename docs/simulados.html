@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulados · Scrum Master e Product Owner 2026</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
+<body data-pagina="simulados">
+<header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><nav><a href="index.html">Meu mapa</a><a href="materiais.html">Materiais</a><a href="simulados.html" style="color:#E5662C;opacity:1">Simulados</a><a href="glossario.html">Glossário</a><a href="index.html#certificado">Certificado</a></nav></header>
+
+<style>
+.lk{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--borda);border-left:6px solid var(--c);border-radius:16px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.lk:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,33,28,.10)}
+.lk .disc{flex:none}.lk>span:not(.disc){flex:1;display:flex;flex-direction:column;gap:2px}.lk small{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--c)}
+.lk b{font-size:17.5px;line-height:1.25}.lk span span{font-size:14.5px;color:var(--fraco)}.lk>.i{width:20px;height:20px;color:var(--fraco)}
+.rota5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;margin:18px 0 8px}
+.rota5:before{content:"";position:absolute;left:9%;right:9%;top:34px;border-top:4px dotted var(--ouro)}
+.rota5 div{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rota5 .disc{width:68px;height:68px;box-shadow:0 0 0 6px var(--creme)}.rota5 .disc .i{width:32px;height:32px}
+.rota5 b{font-size:16px;line-height:1.2}.rota5 span{font-size:13.5px;color:var(--fraco)}.rota5 em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--terra)}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:16px 0}
+.hub a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;border-radius:20px;overflow:hidden;color:#FBEEE5;text-decoration:none;background:#1B1512 center/cover;padding:22px;box-shadow:0 10px 26px rgba(42,33,28,.16);transition:transform .15s}
+.hub a:hover{transform:translateY(-3px)}
+.hub a:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,21,18,.15),rgba(27,21,18,.9))}
+.hub a>*{position:relative}.hub small{font-size:12px;font-weight:700;letter-spacing:.18em;color:#E7C972}.hub b{font-size:22px;line-height:1.2;margin:4px 0}.hub span{font-size:14.5px;color:#E8DED4}
+.hub .disc{position:absolute;top:18px;left:18px;width:50px;height:50px}
+.busca{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:8px 18px;margin:8px 0 12px}
+.busca input{border:0;outline:0;font:inherit;font-size:17px;flex:1;background:transparent}.busca .i{color:var(--fraco)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{font:inherit;font-size:14px;border:1px solid var(--borda);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.chips button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gl .k{border-left:6px solid var(--c);padding:16px 20px}.gl h3{margin:0;font-size:19px}.gl h3 small{font-weight:500;color:var(--fraco);font-size:14px;margin-left:6px}
+.gl .cat{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--c)}.gl p{margin:6px 0 0}.gl .np{margin-top:8px;font-size:14.5px;background:#FBF4EC;border-radius:10px;padding:8px 12px}
+.gl .np b{color:var(--terra)}
+.graf{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px 16px;margin:12px 0}
+.qn{display:grid;grid-template-columns:1fr 150px;gap:10px 16px;align-items:center;margin:10px 0}
+.qn input{width:100%;font:inherit;font-size:17px;border:1px solid var(--borda);border-radius:10px;padding:8px 12px;text-align:center}
+.qn .res{grid-column:1/-1;font-size:15px}
+.ex-nota{font-size:14.5px;color:var(--fraco)}
+.sims{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:16px 0}
+.sim{background:#fff;border:1px solid var(--borda);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sim .top2{background:var(--c);color:#fff;padding:20px 22px;display:flex;gap:14px;align-items:center}
+.sim .top2 .disc{background:rgba(255,255,255,.18)!important;width:54px;height:54px}.sim .top2 b{font-size:22px;display:block}.sim .top2 small{opacity:.9;font-size:14px}
+.sim .cp{padding:18px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sim .met{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--fraco)}.sim .met b{color:var(--tinta)}
+.sim .melhor{font-size:14px;color:var(--fraco)}
+.sim .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:820px){.rota5,.hub,.gl,.sims{grid-template-columns:1fr}.rota5:before{display:none}.qn{grid-template-columns:1fr}}
+</style><section class="capa" style="background-image:url(img/pos_simulados.jpg)"><div class="in"><span class="tarja">DEPOIS DO CURSO · SIMULADOS</span>
+<h1>Simulados <em>por certificação</em></h1><p>Questões originais, mais exigentes que o quiz das aulas, com cronômetro no ritmo da prova real e explicação de cada resposta.</p></div></section><main>
+<div class="sob" style="color:#4E6E8E">Escolha a certificação</div><h2>Quatro simulados, <em>no ritmo da prova</em></h2>
+<div class="sims"><div class="sim" style="--c:#B04A1C"><div class="top2"><span class="disc" style="background:#B04A1C"><span class="i" style="--i:url(ic/users-round.svg)"></span></span><div><b>PSM I</b><small>Professional Scrum Master I</small></div></div>
+<div class="cp"><p style="margin:0">Responsabilidades, eventos, artefatos, compromissos, valores e as pegadinhas mais comuns da prova de Scrum Master.</p><div class="met"><span><b>30</b> questões</span><span><b>23</b> minutos</span><span>Nota mínima <b>85%</b></span></div>
+<div class="melhor" data-melhor="psm"></div><a class="btn l" href="simulado.html?s=psm"><span class="i" style="--i:url(ic/play.svg)"></span> Começar o simulado</a></div></div><div class="sim" style="--c:#7A4E6D"><div class="top2"><span class="disc" style="background:#7A4E6D"><span class="i" style="--i:url(ic/target.svg)"></span></span><div><b>PSPO I</b><small>Professional Scrum Product Owner I</small></div></div>
+<div class="cp"><p style="margin:0">Valor, Product Backlog, Product Goal, EBM, partes interessadas, previsão e lançamento.</p><div class="met"><span><b>30</b> questões</span><span><b>23</b> minutos</span><span>Nota mínima <b>85%</b></span></div>
+<div class="melhor" data-melhor="pspo"></div><a class="btn l" href="simulado.html?s=pspo"><span class="i" style="--i:url(ic/play.svg)"></span> Começar o simulado</a></div></div><div class="sim" style="--c:#4E6E8E"><div class="top2"><span class="disc" style="background:#4E6E8E"><span class="i" style="--i:url(ic/bot.svg)"></span></span><div><b>PSM-AI</b><small>Scrum Master · AI Essentials</small></div></div>
+<div class="cp"><p style="margin:0">Fundamentos de IA, segurança e ética, IA para o Scrum Master e pedidos eficazes.</p><div class="met"><span><b>20</b> questões</span><span><b>30</b> minutos</span><span>Nota mínima <b>85%</b></span></div>
+<div class="melhor" data-melhor="psmai"></div><a class="btn l" href="simulado.html?s=psmai"><span class="i" style="--i:url(ic/play.svg)"></span> Começar o simulado</a></div></div><div class="sim" style="--c:#5E7D52"><div class="top2"><span class="disc" style="background:#5E7D52"><span class="i" style="--i:url(ic/sparkles.svg)"></span></span><div><b>PSPO-AI</b><small>Product Owner · AI Essentials</small></div></div>
+<div class="cp"><p style="margin:0">IA na descoberta, no entendimento do cliente, na experimentação e em cada postura do Product Owner.</p><div class="met"><span><b>20</b> questões</span><span><b>30</b> minutos</span><span>Nota mínima <b>85%</b></span></div>
+<div class="melhor" data-melhor="pspoai"></div><a class="btn l" href="simulado.html?s=pspoai"><span class="i" style="--i:url(ic/play.svg)"></span> Começar o simulado</a></div></div></div>
+<div class="grid g3">
+<div class="k conc" style="--c:#B04A1C"><span class="disc" style="background:#B04A1C"><span class="i" style="--i:url(ic/timer.svg)"></span></span><b style="display:block;margin-top:10px">No ritmo da prova</b><p style="margin:6px 0 0">PSM I e PSPO I: 80 questões em 60 minutos na prova real. Aqui, o mesmo ritmo: 45 segundos por questão.</p></div>
+<div class="k conc" style="--c:#4E6E8E"><span class="disc" style="background:#4E6E8E"><span class="i" style="--i:url(ic/refresh-cw.svg)"></span></span><b style="display:block;margin-top:10px">Ordem nova a cada vez</b><p style="margin:6px 0 0">Questões e alternativas mudam de ordem a cada tentativa, para treinar o raciocínio e não a memória.</p></div>
+<div class="k conc" style="--c:#5E7D52"><span class="disc" style="background:#5E7D52"><span class="i" style="--i:url(ic/lock.svg)"></span></span><b style="display:block;margin-top:10px">Só no seu navegador</b><p style="margin:6px 0 0">O seu melhor resultado fica salvo neste navegador. Nada é enviado.</p></div></div>
+<p class="ex-nota">Questões originais de Gino Terentim · Rethinking Learning, conferidas no Guia do Scrum 2020. Elas não reproduzem as provas da Scrum.org. Formato das provas: consulte a página oficial de cada certificação antes de agendar.</p>
+</main>
+<script>document.querySelectorAll("[data-melhor]").forEach(el=>{try{const m=JSON.parse(localStorage.getItem("smpo2026:sim:"+el.dataset.melhor)||"null");if(m)el.innerHTML="Seu melhor resultado: <b>"+m.p+"%</b> em "+m.d}catch(x){}});</script>
+<footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
+<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="app.js"></script><script src="cert.js"></script></body></html>

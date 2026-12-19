@@ -102,3 +102,23 @@ footer{background:var(--esc);color:#A2988C;font-size:13.5px;padding:26px 24px;te
 
 .trava{display:none;color:#5A5045;font-style:italic}.travado .trava{display:block}.travado .caso,.travado .barra{display:none}
 .tempo{color:#B04A1C;font-variant-numeric:tabular-nums}a.tempo{text-decoration:none}a.tempo:hover{text-decoration:underline}
+/* certificado: pedido e consulta */
+.cform{display:grid;gap:12px;margin:18px 0 4px}
+.cform label{display:grid;gap:5px;font-size:14px;font-weight:700;letter-spacing:.04em;color:#E7C972}
+.cform input[type=text],.cform input[type=email]{font:inherit;font-size:16.5px;border:1px solid rgba(231,201,114,.45);background:rgba(255,255,255,.06);color:#FBEEE5;border-radius:12px;padding:11px 14px}
+.cform input::placeholder{color:#A2988C}.cform input:focus{outline:2px solid #E7C972;border-color:transparent}
+.cform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;letter-spacing:0;color:#E8DED4;font-size:14.5px;line-height:1.45}
+.cform .chk input{margin-top:4px;width:18px;height:18px;accent-color:#C9A24D;flex:none}
+.cbts{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.btn-cl2{font:600 15px Poppins,sans-serif;background:transparent;color:#E7C972;border:1px solid rgba(231,201,114,.6);border-radius:999px;padding:12px 20px;cursor:pointer}
+.btn-cl2:hover{background:rgba(231,201,114,.12)}
+.cmsg{font-size:15px;line-height:1.5;border-radius:12px;padding:0}.cmsg:empty{display:none}
+.cmsg.info,.cmsg.ok,.cmsg.erro{padding:12px 16px;margin-top:6px}.cmsg.info{background:rgba(231,201,114,.12);color:#F3E7C4}
+.cmsg.ok{background:rgba(94,125,82,.28);color:#E6F0E1}.cmsg.erro{background:rgba(176,74,28,.3);color:#FBE3D8}
+a.btn-cert{text-decoration:none}
+.hub2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0 8px}
+.hub2 a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;border-radius:18px;overflow:hidden;color:#FBEEE5;text-decoration:none;background:#1B1512 center/cover;padding:18px;box-shadow:0 10px 24px rgba(42,33,28,.15);transition:transform .15s}
+.hub2 a:hover{transform:translateY(-3px)}.hub2 a:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,21,18,.1),rgba(27,21,18,.9))}
+.hub2 a>*{position:relative}.hub2 .disc{position:absolute;top:14px;left:14px;width:44px;height:44px}
+.hub2 small{font-size:11.5px;font-weight:700;letter-spacing:.18em;color:#E7C972}.hub2 b{font-size:19px;line-height:1.2;margin:3px 0}.hub2 span{font-size:13.5px;color:#E8DED4}
+@media(max-width:900px){.hub2{grid-template-columns:1fr 1fr}}@media(max-width:560px){.hub2{grid-template-columns:1fr}}
