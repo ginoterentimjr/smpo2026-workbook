@@ -31,10 +31,10 @@ def pagina(titulo, corpo, pagina_id, ativo):
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
 <body data-pagina="{pagina_id}">
-<header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><nav>{nav}</nav></header>
+<header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><div class="prazo" id="prazo" data-fim="2027-01-01T02:59:59Z" title="O workbook fica disponível até 23h59 de 31 de dezembro de 2026 (horário de Brasília)"><span class="i" style="--i:url(ic/timer.svg)"></span><span class="pz-r">DISPONÍVEL ATÉ 31/12</span><span class="pz-v" id="pz-v">&nbsp;</span></div><nav>{nav}</nav></header>
 {corpo}
 <footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
-<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="app.js"></script><script src="cert.js"></script></body></html>'''
+<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="prazo.js"></script><script src="app.js"></script><script src="cert.js"></script></body></html>'''
 
 
 def mapa(atual=None):
