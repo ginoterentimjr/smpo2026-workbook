@@ -11,7 +11,14 @@ DOCS = RAIZ / "docs"
 D = json.load(open(RAIZ / "dados.json", encoding="utf-8"))
 SLIDES = {1: "SMPO2026_Encontro1_Slides.pdf", 2: "SMPO2026_Encontro2_Slides.pdf", 3: "SMPO2026_Encontro3_Slides.pdf", 4: "SMPO2026_Encontro4_Slides.pdf"}
 # Link da gravação de cada encontro (YouTube ou Vimeo). Com o link, os tempos da página viram atalhos para o minuto certo.
-GRAVACAO = {3: None, 4: None}
+GRAVACAO = {1: "https://www.youtube.com/watch?v=ooHcUfXi81M", 2: "https://www.youtube.com/watch?v=0eZrRoxfMjs", 3: "https://www.youtube.com/watch?v=22AQmxxTbeY", 4: "https://www.youtube.com/watch?v=v0tgMQ-2thA"}
+PLAYLIST = "https://www.youtube.com/playlist?list=PLfVqZeiPoYy8"
+
+
+def ytid(u):
+    import re as _re
+    m = _re.search(r"(?:v=|youtu\.be/|/live/|/embed/|/shorts/)([A-Za-z0-9_-]{11})", u or "")
+    return m.group(1) if m else None
 PULSO = "https://ginoterentimjr.github.io/pulso/r/?i="
 
 ENCONTROS = [
@@ -26,8 +33,21 @@ ic = lambda n: f'<span class="i" style="--i:url(ic/{n}.svg)"></span>'
 disc = lambda n, c: f'<span class="disc" style="background:#{c}">{ic(n)}</span>'
 
 
+def video_bloco(n, cor):
+    url = GRAVACAO.get(n)
+    vid = ytid(url)
+    if not vid:
+        return ""
+    return (f'<section class="vid" id="gravacao" style="--c:#{cor}"><div class="vid-tx">'
+            f'<span class="novo">{ic("sparkles")} NOVO</span><small>GRAVAÇÃO DO ENCONTRO {n} · YOUTUBE</small>'
+            f'<h3>Reveja o encontro completo</h3><p>A aula inteira, do início ao simulado comentado. Assista aqui ou no YouTube.</p>'
+            f'<a class="btn-yt" href="{e(url)}" target="_blank" rel="noopener">{ic("circle-play")} Abrir no YouTube</a></div>'
+            f'<div class="vid-fr"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/{vid}?rel=0" title="Gravação do Encontro {n}" '
+            f'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></section>')
+
+
 def pagina(titulo, corpo, pagina_id, ativo):
-    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("materiais", "Materiais", "materiais.html"), ("simulados", "Simulados", "simulados.html"), ("glossario", "Glossário", "glossario.html"), ("cert", "Certificado", "index.html#certificado")))
+    nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}{"<sup class=\"nv\">NOVO</sup>" if a == "gravacoes" else ""}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("materiais", "Materiais", "materiais.html"), ("gravacoes", "Gravações", "gravacoes.html"), ("simulados", "Simulados", "simulados.html"), ("glossario", "Glossário", "glossario.html"), ("cert", "Certificado", "index.html#certificado")))
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)}</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
 <body data-pagina="{pagina_id}">
@@ -37,13 +57,22 @@ def pagina(titulo, corpo, pagina_id, ativo):
 <script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="prazo.js"></script><script src="app.js"></script><script src="cert.js"></script></body></html>'''
 
 
+def banner_grav():
+    if not any(ytid(GRAVACAO.get(n)) for n in GRAVACAO):
+        return ""
+    return (f'<a class="bgrav" href="gravacoes.html" style="background-image:url(img/pos_gravacoes.jpg)">{disc("circle-play","E5662C")}'
+            f'<span><em>{ic("sparkles")} NOVO</em><small>AULAS GRAVADAS · YOUTUBE</small><b>As gravações dos quatro encontros</b>'
+            f'<span>Reveja cada noite completa, com o simulado comentado</span></span>{ic("chevron-right")}</a>')
+
+
 def mapa(atual=None):
     ps = ""
     for n, iso, dt, nome, sub, foto, cor, href in ENCONTROS:
         cls = "parada aqui" if atual == n else "parada"
         abre = "" if n == 1 else f' data-abre="{iso}"'
         st = "Você está aqui" if atual == n else ("Aberto" if n == 1 else "")
-        ps += f'''<a class="{cls}" href="{href}"{abre} style="--c:#{cor}"><span class="ft" style="background-image:url(img/{foto})"></span>
+        play = f'<span class="play">{ic("circle-play")}</span>' if ytid(GRAVACAO.get(n)) else ""
+        ps += f'''<a class="{cls}" href="{href}"{abre} style="--c:#{cor}"><span class="ft" style="background-image:url(img/{foto})">{play}</span>
 <span class="n">ENCONTRO {n} · {dt}</span><b>{e(nome)}</b><span>{e(sub)}</span><span class="st">{st}</span></a>'''
     ps += f'''<a class="parada cert" href="index.html#certificado" style="--c:#C9A24D"><span class="ft">{ic("award")}<em>{ic("check")}</em></span>
 <span class="n">ÚLTIMA ETAPA · 18/12</span><b>Meu certificado</b><span>Peça e emita aqui</span><span class="st">Liberado</span></a>'''
@@ -74,8 +103,8 @@ idx = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div 
 <div class="cass"><img src="img/assinatura-gt.png" alt=""><span>Gino Terentim</span></div><div class="selo-c">{ic("award")}</div></div></div>
 </section>
 <div class="sob" style="color:#B04A1C">Depois do curso</div><h2>Continue estudando <em>até a prova</em></h2>
-<div class="hub2">
-<a href="materiais.html" style="background-image:url(img/pos_materiais.jpg)">{disc("library","B04A1C")}<small>COMECE AQUI</small><b>Material complementar</b><span>Guias, slides, gravações e plano de estudo</span></a>
+{banner_grav()}<div class="hub2">
+<a href="materiais.html" style="background-image:url(img/pos_materiais.jpg)">{disc("library","B04A1C")}<small>COMECE AQUI</small><b>Material complementar</b><span>Guias, slides e plano de estudo</span></a>
 <a href="simulados.html" style="background-image:url(img/pos_simulados.jpg)">{disc("timer","4E6E8E")}<small>PRATIQUE</small><b>Simulados</b><span>PSM I, PSPO I, PSM-AI e PSPO-AI</span></a>
 <a href="exercicios.html" style="background-image:url(img/pos_exercicios.jpg)">{disc("trending-down","5E7D52")}<small>FAÇA AS CONTAS</small><b>Burn-down e burn-up</b><span>Exercícios com gabarito</span></a>
 <a href="glossario.html" style="background-image:url(img/pos_glossario.jpg)">{disc("book-a","7A4E6D")}<small>CONSULTE</small><b>Glossário da prova</b><span>Os termos que mais caem</span></a></div>
@@ -168,7 +197,7 @@ slides_card = (f'<a class="mat" href="materiais/{SLIDES[1]}" download>{disc("dow
 e1 = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div class="in"><span class="tarja">ENCONTRO 1 · 15/12 · 19H ÀS 22H</span>
 <h1>A origem <em>do ágil</em></h1><p>Dos tipos de problema ao nascimento do Scrum: Shewhart, Deming, a Toyota, o artigo de 1986 e o framework que é a base das provas PSM e PSPO.</p></div></section>
 <main>
-<div class="sob" style="color:#B04A1C">Materiais do encontro</div>
+{video_bloco(1, "B04A1C")}<div class="sob" style="color:#B04A1C">Materiais do encontro</div>
 <div class="grid g2">{slides_card}
 <div class="k" style="display:flex;gap:16px;align-items:center">{disc("chart-column", "E5662C")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">PULSO · DUAS PERGUNTAS À COMUNIDADE</small><br>
 <a href="{PULSO}uw35r3" target="_blank" rel="noopener"><b>Retrato da comunidade</b></a> · <a href="{PULSO}9tgrem" target="_blank" rel="noopener"><b>O plano diante da realidade</b></a></div></div></div>
@@ -259,6 +288,7 @@ exec(open(RAIZ / "e3.py", encoding="utf-8").read())
 exec(open(RAIZ / "e4.py", encoding="utf-8").read())
 exec(open(RAIZ / "ia.py", encoding="utf-8").read())
 exec(open(RAIZ / "pos.py", encoding="utf-8").read())
+exec(open(RAIZ / "grav.py", encoding="utf-8").read())
 exec(open(RAIZ / "sim_pagina.py", encoding="utf-8").read())
 exec(open(RAIZ / "cert_pagina.py", encoding="utf-8").read())
 

@@ -93,7 +93,7 @@ def requer_reg():
 e2 = f'''<section class="capa" style="background-image:url(img/e2_capa.jpg)"><div class="in"><span class="tarja">ENCONTRO 2 · 16/12 · 19H ÀS 22H</span>
 <h1>O que cada <em>decisão requer</em></h1><p>Do problema às decisões com o framework Cynefin; depois, o Scrum: empirismo, responsabilidades e eventos, com o que cai na prova.</p></div></section>
 <main>
-<div class="sob" style="color:#4E6E8E">Materiais do encontro</div>
+{video_bloco(2, "4E6E8E")}<div class="sob" style="color:#4E6E8E">Materiais do encontro</div>
 <div class="grid g2">{slides2}
 <div class="k" style="display:flex;gap:16px;align-items:center">{disc("award", "5E7D52")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">SIMULADO AO VIVO · FIM DA NOITE</small><br><b>link.ginoterentim.com/scrum-quiz</b><br><span class="salvo">O mesmo endereço de ontem abre o simulado de hoje</span></div></div></div>
 

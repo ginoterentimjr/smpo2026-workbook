@@ -38,7 +38,7 @@ exec(open(RAIZ / "e3_revisao.py", encoding="utf-8").read())
 e3 = f'''<section class="capa" style="background-image:url(img/painel_b3.jpg)"><div class="in"><span class="tarja">ENCONTRO 3 · 17/12 · 19H ÀS 22H</span>
 <h1>Os valores do Scrum <em>e o valor do produto</em></h1><p>Eventos, artefatos e compromissos; os cinco valores; a Sprint Planning, o DEEP e o INVEST; a IA do Scrum Master e do Product Owner; e o simulado.</p></div></section>
 <main>
-<div class="sob" style="color:#7A4E6D">Materiais do encontro</div>
+{video_bloco(3, "7A4E6D")}<div class="sob" style="color:#7A4E6D">Materiais do encontro</div>
 <div class="grid g2">{slides3}
 <div class="k" style="display:flex;gap:16px;align-items:center">{disc("award", "B04A1C")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">SIMULADO AO VIVO · FIM DA NOITE</small><br><b>link.ginoterentim.com/scrum-quiz</b><br><span class="salvo">20 questões: eventos e artefatos, valores, Product Owner e a IA do SM e do PO</span></div></div></div>
 

@@ -33,7 +33,7 @@ def pulso_card(rot, tit, ev, txt):
 e4 = f'''<section class="capa" style="background-image:url(img/painel_b5.jpg)"><div class="in"><span class="tarja">ENCONTRO 4 · 18/12 · 19H ÀS 22H</span>
 <h1>O valor, a previsão <em>e o Scrum Master</em></h1><p>O Product Owner e as áreas de valor; burn-down, burn-up e lançamento; o Scrum Master, os times autogerenciados e o Nexus; a IA e o futuro do papel; a estratégia para a prova e o simulado.</p></div></section>
 <main>
-<div class="sob" style="color:#5E7D52">Materiais do encontro</div>
+{video_bloco(4, "5E7D52")}<div class="sob" style="color:#5E7D52">Materiais do encontro</div>
 <div class="grid g2">{slides4}
 <div class="k" style="display:flex;gap:16px;align-items:center">{disc("award", "B04A1C")}<div><small style="font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#8D8377">SIMULADO AO VIVO · FIM DA NOITE</small><br><b>link.ginoterentim.com/scrum-quiz</b><br><span class="salvo">20 questões: Product Owner e valor, previsão, Scrum Master, Nexus e IA</span></div></div>
 <a class="mat" href="ia.html">{disc("sparkles", "4E6E8E")}<div><small>MATERIAL COMPLEMENTAR</small><b>A IA no trabalho do SM e do PO</b><br><span class="salvo">Fundamentos, ética, pedidos eficazes e exercícios com gabarito</span></div></a>

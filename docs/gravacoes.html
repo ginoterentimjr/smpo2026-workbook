@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aulas gravadas · Scrum Master e Product Owner 2026</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
+<body data-pagina="gravacoes">
+<header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><div class="prazo" id="prazo" data-fim="2027-01-01T02:59:59Z" title="O workbook fica disponível até 23h59 de 31 de dezembro de 2026 (horário de Brasília)"><span class="i" style="--i:url(ic/timer.svg)"></span><span class="pz-r">DISPONÍVEL ATÉ 31/12</span><span class="pz-v" id="pz-v">&nbsp;</span></div><nav><a href="index.html">Meu mapa</a><a href="materiais.html">Materiais</a><a href="gravacoes.html" style="color:#E5662C;opacity:1">Gravações<sup class="nv">NOVO</sup></a><a href="simulados.html">Simulados</a><a href="glossario.html">Glossário</a><a href="index.html#certificado">Certificado</a></nav></header>
+
+<style>
+.lk{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--borda);border-left:6px solid var(--c);border-radius:16px;padding:16px 18px;transition:transform .15s,box-shadow .15s}
+.lk:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(42,33,28,.10)}
+.lk .disc{flex:none}.lk>span:not(.disc){flex:1;display:flex;flex-direction:column;gap:2px}.lk small{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--c)}
+.lk b{font-size:17.5px;line-height:1.25}.lk span span{font-size:14.5px;color:var(--fraco)}.lk>.i{width:20px;height:20px;color:var(--fraco)}
+.rota5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;margin:18px 0 8px}
+.rota5:before{content:"";position:absolute;left:9%;right:9%;top:34px;border-top:4px dotted var(--ouro)}
+.rota5 div{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rota5 .disc{width:68px;height:68px;box-shadow:0 0 0 6px var(--creme)}.rota5 .disc .i{width:32px;height:32px}
+.rota5 b{font-size:16px;line-height:1.2}.rota5 span{font-size:13.5px;color:var(--fraco)}.rota5 em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--terra)}
+.hub{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:16px 0}
+.hub a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:210px;border-radius:20px;overflow:hidden;color:#FBEEE5;text-decoration:none;background:#1B1512 center/cover;padding:22px;box-shadow:0 10px 26px rgba(42,33,28,.16);transition:transform .15s}
+.hub a:hover{transform:translateY(-3px)}
+.hub a:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(27,21,18,.15),rgba(27,21,18,.9))}
+.hub a>*{position:relative}.hub small{font-size:12px;font-weight:700;letter-spacing:.18em;color:#E7C972}.hub b{font-size:22px;line-height:1.2;margin:4px 0}.hub span{font-size:14.5px;color:#E8DED4}
+.hub .disc{position:absolute;top:18px;left:18px;width:50px;height:50px}
+.busca{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:8px 18px;margin:8px 0 12px}
+.busca input{border:0;outline:0;font:inherit;font-size:17px;flex:1;background:transparent}.busca .i{color:var(--fraco)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{font:inherit;font-size:14px;border:1px solid var(--borda);background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+.chips button.on{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.gl{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gl .k{border-left:6px solid var(--c);padding:16px 20px}.gl h3{margin:0;font-size:19px}.gl h3 small{font-weight:500;color:var(--fraco);font-size:14px;margin-left:6px}
+.gl .cat{font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--c)}.gl p{margin:6px 0 0}.gl .np{margin-top:8px;font-size:14.5px;background:#FBF4EC;border-radius:10px;padding:8px 12px}
+.gl .np b{color:var(--terra)}
+.graf{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:14px 16px;margin:12px 0}
+.qn{display:grid;grid-template-columns:1fr 150px;gap:10px 16px;align-items:center;margin:10px 0}
+.qn input{width:100%;font:inherit;font-size:17px;border:1px solid var(--borda);border-radius:10px;padding:8px 12px;text-align:center}
+.qn .res{grid-column:1/-1;font-size:15px}
+.ex-nota{font-size:14.5px;color:var(--fraco)}
+.sims{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:16px 0}
+.sim{background:#fff;border:1px solid var(--borda);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.sim .top2{background:var(--c);color:#fff;padding:20px 22px;display:flex;gap:14px;align-items:center}
+.sim .top2 .disc{background:rgba(255,255,255,.18)!important;width:54px;height:54px}.sim .top2 b{font-size:22px;display:block}.sim .top2 small{opacity:.9;font-size:14px}
+.sim .cp{padding:18px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.sim .met{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--fraco)}.sim .met b{color:var(--tinta)}
+.sim .melhor{font-size:14px;color:var(--fraco)}
+.sim .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:820px){.rota5,.hub,.gl,.sims{grid-template-columns:1fr}.rota5:before{display:none}.qn{grid-template-columns:1fr}}
+</style>
+<style>
+.gintro{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:6px 0 22px}
+.gintro p{margin:0;max-width:640px;color:#5A5045}
+.glist{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.gcard{background:#fff;border:1px solid var(--borda);border-top:6px solid var(--c);border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(42,33,28,.08)}
+.gcard .vid-fr{border-radius:0}
+.gtx{padding:18px 22px 22px}.gtx small{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--c)}
+.gtx h3{margin:4px 0 4px;font-size:21px}.gtx p{margin:0;color:#5A5045}
+.gbts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn-cl{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--borda);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px;color:#2A211C;text-decoration:none;background:#fff}
+.btn-cl:hover{border-color:var(--lar);color:var(--lar)}
+.vid-fr.vazio{background:#1B1512 center/cover;display:flex;align-items:center;justify-content:center}
+.vid-fr.vazio span{background:rgba(27,21,18,.8);color:#FBEEE5;border-radius:999px;padding:8px 16px;font-weight:600;display:inline-flex;gap:8px;align-items:center}
+.aviso-g{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--borda);border-left:6px solid var(--ouro);border-radius:14px;padding:14px 18px;margin-top:26px}
+@media(max-width:820px){.glist{grid-template-columns:1fr}}
+</style><section class="capa" style="background-image:url(img/pos_gravacoes.jpg)"><div class="in"><span class="tarja">DEPOIS DO CURSO · AULAS GRAVADAS</span>
+<h1>Os quatro encontros, <em>para rever</em></h1><p>Cada noite completa, do primeiro conceito ao simulado comentado, para estudar no seu ritmo até a prova.</p></div></section><main>
+<div class="sob" style="color:#E5662C">Aulas gravadas</div><h2>Reveja cada encontro <em>no seu ritmo</em></h2>
+<div class="gintro"><p>Assista aqui mesmo ou abra no YouTube para acelerar a velocidade e usar as legendas automáticas. Os slides de cada noite, com o relatório e o gabarito do simulado, estão ao lado de cada vídeo.</p><a class="btn-yt" href="https://www.youtube.com/playlist?list=PLfVqZeiPoYy8" target="_blank" rel="noopener"><span class="i" style="--i:url(ic/list-video.svg)"></span> Playlist completa no YouTube</a></div>
+<div class="glist"><article class="gcard" id="e1" style="--c:#B04A1C"><div class="vid-fr"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/ooHcUfXi81M?rel=0" title="Gravação do Encontro 1" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="gtx"><small>ENCONTRO 1 · 15/12/2026</small><h3>A origem do ágil</h3><p>Dos tipos de problema ao nascimento do Scrum</p>
+<div class="gbts"><a class="btn-yt" href="https://www.youtube.com/watch?v=ooHcUfXi81M" target="_blank" rel="noopener"><span class="i" style="--i:url(ic/circle-play.svg)"></span> Abrir no YouTube</a><a class="btn-cl" href="e1.html"><span class="i" style="--i:url(ic/map.svg)"></span> Página do encontro</a><a class="btn-cl" href="materiais/SMPO2026_Encontro1_Slides.pdf" download><span class="i" style="--i:url(ic/download.svg)"></span> Slides em PDF</a></div></div></article><article class="gcard" id="e2" style="--c:#4E6E8E"><div class="vid-fr"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/0eZrRoxfMjs?rel=0" title="Gravação do Encontro 2" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="gtx"><small>ENCONTRO 2 · 16/12/2026</small><h3>O que cada decisão requer</h3><p>Do problema às decisões, com o framework Cynefin</p>
+<div class="gbts"><a class="btn-yt" href="https://www.youtube.com/watch?v=0eZrRoxfMjs" target="_blank" rel="noopener"><span class="i" style="--i:url(ic/circle-play.svg)"></span> Abrir no YouTube</a><a class="btn-cl" href="e2.html"><span class="i" style="--i:url(ic/map.svg)"></span> Página do encontro</a><a class="btn-cl" href="materiais/SMPO2026_Encontro2_Slides.pdf" download><span class="i" style="--i:url(ic/download.svg)"></span> Slides em PDF</a></div></div></article><article class="gcard" id="e3" style="--c:#4E6E8E"><div class="vid-fr"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/22AQmxxTbeY?rel=0" title="Gravação do Encontro 3" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="gtx"><small>ENCONTRO 3 · 17/12/2026</small><h3>Os valores e o valor do produto</h3><p>Valores do Scrum, Product Owner e IA</p><p class="salvo" style="margin:8px 0 0">Na página do Encontro 3, o índice por assunto leva ao minuto exato de cada tema da gravação.</p>
+<div class="gbts"><a class="btn-yt" href="https://www.youtube.com/watch?v=22AQmxxTbeY" target="_blank" rel="noopener"><span class="i" style="--i:url(ic/circle-play.svg)"></span> Abrir no YouTube</a><a class="btn-cl" href="e3.html"><span class="i" style="--i:url(ic/map.svg)"></span> Página do encontro</a><a class="btn-cl" href="materiais/SMPO2026_Encontro3_Slides.pdf" download><span class="i" style="--i:url(ic/download.svg)"></span> Slides em PDF</a></div></div></article><article class="gcard" id="e4" style="--c:#5E7D52"><div class="vid-fr"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/v0tgMQ-2thA?rel=0" title="Gravação do Encontro 4" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="gtx"><small>ENCONTRO 4 · 18/12/2026</small><h3>O valor, a previsão e o Scrum Master</h3><p>Product Owner, previsão, Scrum Master e prova</p>
+<div class="gbts"><a class="btn-yt" href="https://www.youtube.com/watch?v=v0tgMQ-2thA" target="_blank" rel="noopener"><span class="i" style="--i:url(ic/circle-play.svg)"></span> Abrir no YouTube</a><a class="btn-cl" href="e4.html"><span class="i" style="--i:url(ic/map.svg)"></span> Página do encontro</a><a class="btn-cl" href="materiais/SMPO2026_Encontro4_Slides.pdf" download><span class="i" style="--i:url(ic/download.svg)"></span> Slides em PDF</a></div></div></article></div>
+<div class="aviso-g"><span class="disc" style="background:#B5781E"><span class="i" style="--i:url(ic/award.svg)"></span></span><p style="margin:0">As gravações servem para rever e estudar. O certificado de participação depende da presença ao vivo, registrada na Pionira, com o mínimo de 80% do curso.</p></div>
+</main>
+<footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
+<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="prazo.js"></script><script src="app.js"></script><script src="cert.js"></script></body></html>
