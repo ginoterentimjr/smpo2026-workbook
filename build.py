@@ -20,6 +20,11 @@ def ytid(u):
     m = _re.search(r"(?:v=|youtu\.be/|/live/|/embed/|/shorts/)([A-Za-z0-9_-]{11})", u or "")
     return m.group(1) if m else None
 PULSO = "https://ginoterentimjr.github.io/pulso/r/?i="
+_U = "https://ginoterentimjr.github.io/smpo2026-workbook/"
+OG = {"gravacoes": (f'<meta property="og:type" content="website"><meta property="og:title" content="As gravações dos quatro encontros · Scrum Master e Product Owner 2026">'
+                    f'<meta property="og:description" content="Cada noite completa, para rever até a prova. Disponível até 31 de dezembro.">'
+                    f'<meta property="og:image" content="{_U}img/email/grav_hero.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="700">'
+                    f'<meta property="og:url" content="{_U}gravacoes.html"><meta name="twitter:card" content="summary_large_image">')}
 
 ENCONTROS = [
     (1, "2026-12-15T19:00:00-03:00", "15/12", "A origem do ágil", "Dos tipos de problema ao nascimento do Scrum", "capa.jpg", "B04A1C", "e1.html"),
@@ -49,7 +54,7 @@ def video_bloco(n, cor):
 def pagina(titulo, corpo, pagina_id, ativo):
     nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}{"<sup class=\"nv\">NOVO</sup>" if a == "gravacoes" else ""}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("materiais", "Materiais", "materiais.html"), ("gravacoes", "Gravações", "gravacoes.html"), ("simulados", "Simulados", "simulados.html"), ("glossario", "Glossário", "glossario.html"), ("cert", "Certificado", "index.html#certificado")))
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(titulo)}</title><link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
+<title>{e(titulo)}</title>{OG.get(pagina_id, "")}<link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
 <body data-pagina="{pagina_id}">
 <header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><div class="prazo" id="prazo" data-fim="2027-01-01T02:59:59Z" title="O workbook fica disponível até 23h59 de 31 de dezembro de 2026 (horário de Brasília)"><span class="i" style="--i:url(ic/timer.svg)"></span><span class="pz-r">DISPONÍVEL ATÉ 31/12</span><span class="pz-v" id="pz-v">&nbsp;</span></div><nav>{nav}</nav></header>
 {corpo}
