@@ -153,3 +153,11 @@ a.btn-cert{text-decoration:none}
 .bgrav small{font-size:12px;font-weight:700;letter-spacing:.18em;color:#E7C972}.bgrav b{font-size:24px}.bgrav span span{color:#E8DED4}
 .bgrav>.i{width:26px;height:26px}
 @media(max-width:820px){.vid{grid-template-columns:1fr;padding:18px}.bgrav{padding:18px}.bgrav b{font-size:20px}}
+/* regra do certificado: só ao vivo */
+.cert-regra{display:flex;gap:12px;align-items:flex-start;background:rgba(229,102,44,.16);border:1px solid rgba(229,102,44,.65);border-left:6px solid #E5662C;border-radius:12px;padding:12px 16px;margin:4px 0 16px}
+.cert-regra .i{flex:none;width:22px;height:22px;background:#F4A27C;margin-top:2px}
+.certif .cert-regra p{margin:0;color:#FBEEE5;font-size:14.5px;line-height:1.5}
+.certif .cert-regra b{color:#F4A27C}
+.cform .chk b{color:#E7C972}
+.certif>*{min-width:0}.cform label{overflow-wrap:anywhere}
+.cform>*{min-width:0}.cform input[type=text],.cform input[type=email]{width:100%;box-sizing:border-box;min-width:0}

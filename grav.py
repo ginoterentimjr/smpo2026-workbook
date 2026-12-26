@@ -46,6 +46,6 @@ gr += f'''<main>
 <div class="sob" style="color:#E5662C">Aulas gravadas</div><h2>Reveja cada encontro <em>no seu ritmo</em></h2>
 <div class="gintro"><p>Assista aqui mesmo ou abra no YouTube para acelerar a velocidade e usar as legendas automáticas. Os slides de cada noite, com o relatório e o gabarito do simulado, estão ao lado de cada vídeo.</p>{pl}</div>
 <div class="glist">{"".join(card_grav(*x) for x in ENCONTROS)}</div>
-<div class="aviso-g">{disc("award","B5781E")}<p style="margin:0">As gravações servem para rever e estudar. O certificado de participação depende da presença ao vivo, registrada na Pionira, com o mínimo de 80% do curso.</p></div>
+<div class="aviso-g">{disc("award","B5781E")}<p style="margin:0">As gravações servem para rever e estudar. Elas não contam para o certificado de participação, que é emitido apenas para a presença ao vivo, com o mínimo de 80% do curso, conferida nos relatórios do Zoom e da Pionira.</p></div>
 </main>'''
 (DOCS / "gravacoes.html").write_text(pagina("Aulas gravadas · Scrum Master e Product Owner 2026", POS_CSS + GRAV_CSS + gr, "gravacoes", "gravacoes"), encoding="utf-8")

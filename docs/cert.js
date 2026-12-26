@@ -27,7 +27,7 @@
       msg.innerHTML = `<b>Certificado liberado.</b> Código de verificação: <b>${j.codigo}</b>.<br><a class="btn-cert" style="margin-top:10px" href="certificado.html?e=${encodeURIComponent(email.value.trim().toLowerCase())}" target="_blank" rel="noopener">Abrir e baixar em PDF</a>`;
     } else if (st === "Em validação") {
       msg.className = "cmsg info";
-      msg.innerHTML = `<b>Pedido registrado.</b> A presença está em conferência nos registros da Pionira. Quando o certificado for liberado, você recebe um e-mail, e o botão para baixar aparece aqui ao consultar com o mesmo e-mail.`;
+      msg.innerHTML = `<b>Pedido registrado.</b> A presença ao vivo está em conferência nos relatórios do Zoom e da Pionira; as gravações não contam para o certificado. Quando o certificado for liberado, você recebe um e-mail, e o botão para baixar aparece aqui ao consultar com o mesmo e-mail.`;
     } else if (st === "Não atende") {
       msg.className = "cmsg erro";
       msg.innerHTML = `<b>Não foi possível confirmar 80% de presença.</b> ${j.observacao ? j.observacao + " " : ""}Se houver engano, responda ao e-mail do curso.`;

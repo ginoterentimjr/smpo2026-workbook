@@ -114,7 +114,7 @@ mat += f'''<main>
 
 {secao("02", "Slides e gravações", "presentation", "4E6E8E", "Os quatro encontros, para rever")}
 <div class="grid g2" style="margin-top:14px">{slides_cards()}</div>
-<div style="margin-top:14px">{link_card("circle-play","E5662C","AULAS GRAVADAS · YOUTUBE","As gravações dos quatro encontros","Cada noite completa, para rever e estudar. O certificado depende da presença ao vivo, registrada na Pionira.","gravacoes.html",ext=False) if any(ytid(GRAVACAO.get(n)) for n in GRAVACAO) else ""}</div>
+<div style="margin-top:14px">{link_card("circle-play","E5662C","AULAS GRAVADAS · YOUTUBE","As gravações dos quatro encontros","Cada noite completa, para rever e estudar. Elas não contam para o certificado, que vale apenas para a presença ao vivo.","gravacoes.html",ext=False) if any(ytid(GRAVACAO.get(n)) for n in GRAVACAO) else ""}</div>
 
 {secao("03", "A IA no Scrum", "bot", "7A4E6D", "Para quem vai fazer PSM-AI ou PSPO-AI")}
 <div style="margin-top:14px">{link_card("sparkles","7A4E6D","MATERIAL COMPLEMENTAR","A IA no trabalho do Scrum Master e do Product Owner","Fundamentos, segurança e ética, pedidos eficazes e a IA em cada responsabilidade, com exercícios.","ia.html",ext=False)}</div>
