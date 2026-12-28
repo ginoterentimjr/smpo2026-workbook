@@ -161,3 +161,4 @@ a.btn-cert{text-decoration:none}
 .cform .chk b{color:#E7C972}
 .certif>*{min-width:0}.cform label{overflow-wrap:anywhere}
 .cform>*{min-width:0}.cform input[type=text],.cform input[type=email]{width:100%;box-sizing:border-box;min-width:0}
+.cert-prazo{background:rgba(201,162,77,.14);border-color:rgba(201,162,77,.6);border-left-color:#C9A24D}.cert-prazo .i{background:#E7C972}.certif .cert-prazo b{color:#E7C972}

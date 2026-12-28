@@ -27,12 +27,12 @@
       msg.innerHTML = `<b>Certificado liberado.</b> Código de verificação: <b>${j.codigo}</b>.<br><a class="btn-cert" style="margin-top:10px" href="certificado.html?e=${encodeURIComponent(email.value.trim().toLowerCase())}" target="_blank" rel="noopener">Abrir e baixar em PDF</a>`;
     } else if (st === "Em validação") {
       msg.className = "cmsg info";
-      msg.innerHTML = `<b>Pedido registrado.</b> A presença ao vivo está em conferência nos relatórios do Zoom e da Pionira; as gravações não contam para o certificado. Quando o certificado for liberado, você recebe um e-mail, e o botão para baixar aparece aqui ao consultar com o mesmo e-mail.`;
+      msg.innerHTML = `<b>Você já solicitou o certificado: o pedido está registrado.</b><br>Não é preciso pedir de novo. Aguarde até 30 dias após o término do prazo de solicitação (31/12/2026), ou seja, até 30/01/2027. Nesse período, a presença ao vivo é validada pelo Zoom. Quando o certificado for liberado, você recebe um e-mail, e o botão para baixar aparece aqui.`;
     } else if (st === "Não atende") {
       msg.className = "cmsg erro";
       msg.innerHTML = `<b>Não foi possível confirmar 80% de presença.</b> ${j.observacao ? j.observacao + " " : ""}Se houver engano, responda ao e-mail do curso.`;
     } else {
-      msg.className = "cmsg info"; msg.textContent = "Não há pedido com este e-mail. Preencha os campos e peça o seu certificado.";
+      msg.className = "cmsg info"; msg.textContent = "Ainda não há solicitação com este e-mail. Confira se é o mesmo e-mail do pedido ou preencha os campos acima e peça o seu certificado até 31/12/2026.";
     }
   }
   form.addEventListener("submit", async ev => {

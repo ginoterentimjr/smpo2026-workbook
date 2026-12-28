@@ -54,12 +54,12 @@ def video_bloco(n, cor):
 def pagina(titulo, corpo, pagina_id, ativo):
     nav = "".join(f'<a href="{h}"{" style=\"color:#E5662C;opacity:1\"" if a == ativo else ""}>{t}{"<sup class=\"nv\">NOVO</sup>" if a == "gravacoes" else ""}</a>' for a, t, h in (("mapa", "Meu mapa", "index.html"), ("materiais", "Materiais", "materiais.html"), ("gravacoes", "Gravações", "gravacoes.html"), ("simulados", "Simulados", "simulados.html"), ("glossario", "Glossário", "glossario.html"), ("cert", "Certificado", "index.html#certificado")))
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{e(titulo)}</title>{OG.get(pagina_id, "")}<link rel="stylesheet" href="estilo.css"><link rel="icon" href="img/logo-gt-mark.png"></head>
+<title>{e(titulo)}</title>{OG.get(pagina_id, "")}<link rel="stylesheet" href="estilo.css?v=28dez"><link rel="icon" href="img/logo-gt-mark.png"></head>
 <body data-pagina="{pagina_id}">
 <header class="top"><img src="img/logo-gt-mark.png" alt=""><div class="m">GINO TERENTIM<small>RETHINKING LEARNING</small></div><div class="prazo" id="prazo" data-fim="2027-01-01T02:59:59Z" title="O workbook fica disponível até 23h59 de 31 de dezembro de 2026 (horário de Brasília)"><span class="i" style="--i:url(ic/timer.svg)"></span><span class="pz-r">DISPONÍVEL ATÉ 31/12</span><span class="pz-v" id="pz-v">&nbsp;</span></div><nav>{nav}</nav></header>
 {corpo}
 <footer>Gino Terentim · Rethinking Learning · Scrum Master e Product Owner 2026<br>As respostas deste workbook ficam apenas neste navegador. Para guardá-las, use “Imprimir ou salvar em PDF”.</footer>
-<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="prazo.js"></script><script src="app.js"></script><script src="cert.js"></script></body></html>'''
+<script>window.CERT_API="https://script.google.com/macros/s/AKfycbxgS71bItzQ2K0LBOzMYBa_4kh3P2l24PHuqjKQfSBZuaQXB_ZibHTftyWUZLuJnUbY/exec";</script><script src="prazo.js"></script><script src="app.js"></script><script src="cert.js?v=28dez"></script></body></html>'''
 
 
 def banner_grav():
@@ -97,6 +97,7 @@ idx = f'''<section class="capa" style="background-image:url(img/capa.jpg)"><div 
 <h2>Meu certificado <em>de participação</em></h2>
 <p>Peça o seu certificado aqui. A equipe confere a presença ao vivo nos relatórios de participantes do Zoom e nos registros da Pionira (mínimo de 80% do curso) e libera a emissão neste mesmo lugar, com o seu nome, a assinatura de Gino Terentim e um código de verificação.</p>
 <div class="cert-regra">{ic("triangle-alert")}<p><b>O certificado vale apenas para a participação ao vivo.</b> As gravações no YouTube servem para rever e estudar e não contam para a presença. Pedidos sem presença ao vivo comprovada são desconsiderados.</p></div>
+<div class="cert-regra cert-prazo">{ic("calendar")}<p><b>Emissão somente depois de 31 de dezembro.</b> Os certificados são emitidos após o encerramento do prazo de solicitação, em 31/12/2026, e após a validação da presença pelo Zoom, em até 30 dias (até 30/01/2027). A consulta ao pedido continua disponível nesta página nesse período.</p></div>
 <form id="certform" class="cform" autocomplete="on">
 <label>Nome completo, como deve aparecer no certificado<input type="text" id="cnome" name="name" required minlength="5" placeholder="Ex.: Maria Fernanda Albuquerque"></label>
 <label>E-mail usado na inscrição (Sympla e Pionira)<input type="email" id="cemail" name="email" required placeholder="seu@email.com"></label>
