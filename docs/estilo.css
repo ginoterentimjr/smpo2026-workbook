@@ -162,3 +162,4 @@ a.btn-cert{text-decoration:none}
 .certif>*{min-width:0}.cform label{overflow-wrap:anywhere}
 .cform>*{min-width:0}.cform input[type=text],.cform input[type=email]{width:100%;box-sizing:border-box;min-width:0}
 .cert-prazo{background:rgba(201,162,77,.14);border-color:rgba(201,162,77,.6);border-left-color:#C9A24D}.cert-prazo .i{background:#E7C972}.certif .cert-prazo b{color:#E7C972}
+.cert-foto{display:block;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.45);border:1px solid rgba(231,201,114,.5)}.cert-foto img{display:block;width:100%;height:auto}.cbts a.btn-cert{opacity:1;cursor:pointer}.cbts a.btn-cl2{text-decoration:none}
